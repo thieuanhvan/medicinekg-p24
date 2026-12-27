@@ -55,3 +55,11 @@ See `CITATION.cff`.
 ## Commit hashes cited in the article
 
 The article cites commits `0402f2a`, `7935353`, `337119f`, `3c93f17`, `a2ca88c` and the tag `p24-freeze-20261203`. These belong to the author's private development repository, which also holds files that cannot be published (book text, page images, model outputs). This public repository is a snapshot of the release code taken on 27 December 2026, after commit `a2ca88c`; the validation scripts in `papers/p24_ov/` are those that produced the results reported in the article.
+
+## Data release text cap
+
+`release/make_release_v2_clean.py` produces version 2.0 of the Zenodo data deposit: it caps every book-derived label or attribute at 12 words and writes `CleaningLog.csv` (row ids and word counts, no old values). Versions 1 and 1.1 of the deposit contained long strings copied from the books and are restricted.
+
+## Transcription prompts
+
+The transcription of the books by Claude had no fixed prompt: it was done in interactive sessions from the page-record specifications `ndth_page_record.py`, `hn_page_record.py` and `hnty_page_record.py`, with session instructions that were not archived. The folder `papers/p24_ov/prompts/` holds only the prompts of model B used in the validation.
