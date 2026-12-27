@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""P24 objective validation: graph B_R = model B's page records (pass P2) run through the same deterministic
+"""objective validation: graph B_R = model B's page records (pass P2) run through the same deterministic
 loader (protocol section 4.4, Amendment 1 S2).
 
 Steps (build_br):
@@ -355,7 +355,7 @@ if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--identity", action="store_true")
-    ap.add_argument("--work", default="./p24_local/br_work")
+    ap.add_argument("--work", default="./local/br_work")
     a = ap.parse_args()
     if a.identity:
         print(identity_test(Path(a.work)))

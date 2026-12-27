@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""P24 objective validation, C1 (protocol section 3 + Amendment 1 S1): string match of each of the 425 facts
+"""objective validation, C1 (protocol section 3 + Amendment 1 S1): string match of each of the 425 facts
 against the page text. C1b (primary) uses T_B = model B's raw transcription (pass P1); C1a (secondary) uses
 T_A = the verbatim fields of A's page records, by class K1/K2/K3.
 

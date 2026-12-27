@@ -1,8 +1,8 @@
 """Gán trang in cho từng dữ kiện ĐTL trong mục nhiều trang, bằng so khớp nhãn với OCR Tesseract (vie) của từng trang. Tất định, CPU."""
 import os
 import csv,sys,unicodedata,re,collections,json
-REL=(os.environ.get("P24_DIR", "./paper24") + "/release/p24_v1_20261203/csv/")
-OCR=(os.environ.get("P24_LOCAL", "./p24_local") + "/p24_tc_out/dtl_full/")
+REL=(os.environ.get("MKG_DIR", "./article") + "/release/p24_v1_20261203/csv/")
+OCR=(os.environ.get("MKG_LOCAL", "./local") + "/tc_out/dtl_full/")
 PM=(os.environ.get("MKG_REPO", ".") + "/data/sources/books/dtl/page_map.csv")
 def T(n): return list(csv.DictReader(open(REL+n+".csv",encoding="utf-8-sig")))
 def strip(s):

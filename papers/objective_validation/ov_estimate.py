@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""P24 objective validation: estimators (protocol section 4.7 = wave-2 protocol section 5) and agreement statistics.
+"""objective validation: estimators (protocol section 4.7 = wave-2 protocol section 5) and agreement statistics.
 
   weighted(cells)  W_h = N_h/N; V = sum W_h^2 (1 - n_h/N_h) p~_h (1 - p~_h) / n_h, p~_h = (x_h + 0.5)/(n_h + 1);
                    Wilson with n_eff (original formula 30/09 11:32: p^(1-p^)/V; corrected 30/09 11:40: p~(1-p~)/V capped at n)
-                   and the weighted Wald interval. Same code as p24_fix/page_check_wave2_analysis.weighted().
+                   and the weighted Wald interval. Same code as fixes/page_check_wave2_analysis.weighted().
   wilson(x, n)
   agree(a, b)      observed agreement, Cohen kappa, Gwet AC1, PABAK, 2x2 table (binary items)
   cluster_boot     bootstrap 2,000 resamples of clusters (pages or entries), seed 20261105 (section 4.7, 5.2)

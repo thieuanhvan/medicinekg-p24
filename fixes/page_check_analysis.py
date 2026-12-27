@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Kiem trang P24 - phan tich theo de cuong dang ky truoc (page_check_protocol.md, 30/09/2026 11:32).
+"""Kiem trang - phan tich theo de cuong dang ky truoc (page_check_protocol.md, 30/09/2026 11:32).
 Vao: data/vocab/p24_page_check_sample_20260930.csv (repo), page_check_frame.csv, rater1/out_*.csv (nguoi cham 1 = actor:assistant).
 Ra:  page_check_rater1_assistant.csv (gop), page_check_results.md."""
 import csv, datetime, math, subprocess
@@ -11,7 +11,7 @@ Z = 1.959964
 LOI = ["phu_dinh_cam_ky", "ke_thua_bien_the", "cong_dung_thanh_trieu_chung", "tieu_de_nhom_thanh_quan_he", "sai_trang", "sai_muc", "ocr_sai_chu", "chuan_hoa_sai", "khac"]
 # dem loai khoi khung - in ra boi page_check_sample.py (30/09 11:35), chep lai de bao cao
 LOAI_KHOI = {"cạnh web (TRACUUDUOCLIEU)": 849 + 108 + 171 + 4657 + 462, "hàng deprecated": 11, "INDICATED_FOR ĐTL 'xếp vị vào chương' (cấu trúc)": 753,
-             "sự kiện mẫu thử P27 (khớp được 29/32; 3 cạnh mẫu thử không còn trong đồ thị đã sửa)": 29}
+             "sự kiện mẫu thử pilot (khớp được 29/32; 3 cạnh mẫu thử không còn trong đồ thị đã sửa)": 29}
 
 NGOAI = [
     "**Ánh xạ ảnh trang ĐTL sai quanh tr. 1016–1038** (dữ liệu `data/sources/books/dtl/page_map.csv`, dùng chung bởi app `page_image` và công cụ kiểm): bảng ghi pdf = in + 17 đều, nhưng bản quét THIẾU trang in 1016 (pdf 1033 = in 1017) và CHỤP LẶP trang in 1034 (pdf 1050 và pdf 1055). Đúng: in ≤ 1015 → +17; in 1017–1038 → +16; in ≥ 1039 → +17. Đã kiểm bằng số trang in trên ảnh pdf 1030–1061. Người chấm 2 sẽ thấy ảnh lệch một trang cho tr. 1017–1038 (trong mẫu: p24v:017 tr. 1019, p24v:046 tr. 1033; nút lật ±1 vẫn tới được). Số trang của đồ thị ở hai hàng này vẫn đúng.",
@@ -76,7 +76,7 @@ def main():
     khong_kiem = [k for k in Nh if not by.get(k)]
     L = []; ap = L.append
     now = datetime.datetime.now().strftime("%d/%m/%Y %H:%M")
-    ap(f"# Kiểm trang P24 (Technical Validation) — kết quả người chấm 1\n\nSinh bởi `page_check_analysis.py` lúc {now} (giờ máy). Đề cương đăng ký trước: `page_check_protocol.md` (30/09/2026 11:32). "
+    ap(f"# Kiểm trang (Technical Validation) — kết quả người chấm 1\n\nSinh bởi `page_check_analysis.py` lúc {now} (giờ máy). Đề cương đăng ký trước: `page_check_protocol.md` (30/09/2026 11:32). "
        f"Đồ thị: bản đã sửa (sau L1–L6, L3, bước 0), repo `<MKG_REPO>` (chưa commit). Người chấm 1 = `actor:assistant` (đọc ảnh trang; máy chấm máy — xem Giới hạn). "
        f"Mẫu: `data/vocab/p24_page_check_sample_20260930.csv`; phán quyết: `page_check_rater1_assistant.csv`.\n")
     ap(f"- Mẫu {len(S)} sự kiện; chấm được **{len(cham)}**; thiếu phán quyết {len(thieu)}{(' (' + ', '.join(thieu[:10]) + ')') if thieu else ''}; không chấm được (thiếu/mờ ảnh) {sum(1 for r in rows if r['khong_cham_duoc'])}.")
@@ -122,22 +122,22 @@ def main():
     for r in cham:
         if r["nghia_dung"] != "yes" or r["muc_dung"] == "no" or r["trang_quy_uoc"] == "no":
             ap(f"| {r['row_id']} | {r['sach']}×{r['quan_he']} | {r['chu_the'][:40]} → {r['doi_tuong'][:30]} | {r['trang']} | {r['nghia_dung']} | {r['loai_loi']} | {r['ghi_chu'].replace('|', '/')[:220]} |")
-    ap("\n## 5. So với mẫu thử P27 (đồ thị TRƯỚC sửa)\n")
+    ap("\n## 5. So với mẫu thử pilot (đồ thị TRƯỚC sửa)\n")
     p_all = {nm: weighted([(Nh[k], len(by.get(k, [])), sum(fn(r) for r in by.get(k, []))) for k in Nh]) for nm, fn in CHI.items()}
     un = lambda fn: sum(fn(r) for r in cham)
-    ap("| Chỉ số | Mẫu thử P27 (32, không chia tầng, trước sửa) | Mẫu P24 không trọng số (sau sửa) | Mẫu P24 có trọng số |\n|---|---|---|---|")
+    ap("| Chỉ số | Mẫu thử pilot (32, không chia tầng, trước sửa) | Mẫu không trọng số (sau sửa) | Mẫu có trọng số |\n|---|---|---|---|")
     for nm, pil in (("đúng mục", (32, 32)), ("nghĩa đúng (chính)", (28, 32)), ("đúng trang (quy ước trang đầu mục)", None), ("sự kiện in trên trang trích", (22, 32))):
         pw = p_all[nm]; x = un(CHI[nm]); n = len(cham); pu = wilson(x, n)
         ps = f"{pil[0]}/{pil[1]} = {pct(pil[0] / pil[1])} % [{pct(wilson(*pil)[1])}; {pct(wilson(*pil)[2])}]" if pil else "32/32 theo quy ước (mọi 10 ca lệch đều là trang sau cùng mục)"
         ap(f"| {nm} | {ps} | {x}/{n} = {pct(pu[0])} % [{pct(pu[1])}; {pct(pu[2])}] | {pct(pw[0])} % [{pct(pw[1])}; {pct(pw[2])}] |")
-    ap("\nKhác thiết kế: mẫu thử nghiêng COMPOSED_OF (19/32), không trọng số; mẫu P24 chia 21 tầng, tối thiểu 10/tầng, nên tầng nhỏ (HN, VARIANT_OF, TMProhibition) được lấy dày hơn tỉ lệ khung.\n")
+    ap("\nKhác thiết kế: mẫu thử nghiêng COMPOSED_OF (19/32), không trọng số; mẫu chia 21 tầng, tối thiểu 10/tầng, nên tầng nhỏ (HN, VARIANT_OF, TMProhibition) được lấy dày hơn tỉ lệ khung.\n")
     ap("## 6. Lỗi bộ nạp mới (ghi chú `BONAP:`; KHÔNG sửa trong lượt này)\n")
     bn = [r for r in cham if r["ghi_chu"].startswith("BONAP")]
     if not bn: ap("(không có)")
     for r in bn: ap(f"- `{r['row_id']}` {r['sach']}×{r['quan_he']} `{r['fact_key']}` tr. {r['trang']}: {r['ghi_chu'][6:].strip()}")
     ap("\n### Quan sát thêm của người chấm (ngoài cột phán, gồm cả hàng ngoài mẫu — chưa đếm, chưa sửa)\n")
     for t in NGOAI: ap(f"- {t}")
-    ap("\n## 7. Giới hạn\n\n- Người chấm 1 cùng họ hệ thống đã dựng đồ thị (máy chấm máy), không mù giá trị máy → có thể thiên lệch thuận; con số chỉ dùng cho bài khi người chấm 2 (người, hàng đợi app «P24 · kiểm trang Technical Validation», mù) xác nhận; κ/AC1 tính sau.\n"
+    ap("\n## 7. Giới hạn\n\n- Người chấm 1 cùng họ hệ thống đã dựng đồ thị (máy chấm máy), không mù giá trị máy → có thể thiên lệch thuận; con số chỉ dùng cho bài khi người chấm 2 (người, hàng đợi app « · kiểm trang Technical Validation», mù) xác nhận; κ/AC1 tính sau.\n"
        "- Người chấm 1 thực hiện qua 7 tác tử con song song theo cùng hướng dẫn `rater1/HUONG_DAN_CHAM.md` (cụ thể hoá mục 3 đề cương); chưa đo đồng thuận giữa các tác tử.\n"
        "- Tầng HN × TMProhibition là điều tra toàn bộ (5/5).")
     (HERE / "page_check_results.md").write_text("\n".join(L) + "\n", encoding="utf-8")

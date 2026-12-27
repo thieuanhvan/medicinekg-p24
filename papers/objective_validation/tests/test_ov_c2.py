@@ -8,7 +8,7 @@ import pytest
 import ov_c2 as C2
 import ov_match
 import ov_norm as N
-from conftest import P24FIX
+from conftest import FIXDIR
 from ov_c1 import Text
 
 
@@ -29,7 +29,7 @@ class StubCH:
 
 @pytest.fixture(scope="module")
 def rm():
-    sys.path.insert(0, str(P24FIX))
+    sys.path.insert(0, str(FIXDIR))
     return importlib.import_module("recall_match")
 
 

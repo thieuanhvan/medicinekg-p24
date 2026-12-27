@@ -1,15 +1,15 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the article and the data deposit."
-title: "medicinekg-p24: code for 'A machine-constructed knowledge graph of four Vietnamese medical books with entry and page citations'"
+title: "medicinekg-four-books: code for 'A machine-constructed knowledge graph of four Vietnamese medical books with entry and page citations'"
 authors:
   - family-names: Thieu
     given-names: Van
     orcid: "https://orcid.org/0009-0003-9637-0195"
     affiliation: "University of Information Technology, Vietnam National University, Ho Chi Minh City, Vietnam"
 license: MIT
-version: "2.1.0"
+version: "2.2.0"
 date-released: "2026-12-27"
-repository-code: "https://github.com/thieuanhvan/medicinekg-p24"
+repository-code: "https://github.com/thieuanhvan/medicinekg-four-books"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25675450"

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Kiem trang P24 - DOT 2 (de cuong bo sung: page_check_protocol_wave2.md, dang ky 06/10/2026 truoc khi rut).
+"""Kiem trang - DOT 2 (de cuong bo sung: page_check_protocol_wave2.md, dang ky 06/10/2026 truoc khi rut).
 Khung = do thi hien tai (schema v19, <MKG_REPO>/data/tables/*.csv), CUNG dinh nghia su kien / loai tru nhu dot 1
 (page_check_sample.py, 30/09). Mau dot 2 = 220 su kien dot 1 (qua keymap) + su kien moi, hat 20261006.
 
@@ -8,9 +8,9 @@ Khung = do thi hien tai (schema v19, <MKG_REPO>/data/tables/*.csv), CUNG dinh ng
 
 Ra:
   repo  data/vocab/p24_page_check_w2_<YYYYMMDD_HHMM>.csv  (tep cho nguoi cham MU: khong co phan quyet nao, khong co cot dot/trong so)
-  evisyn p24_fix/page_check_w2_key.csv     (row_id -> fact_key, dot, row_id dot 1, tang, pi, trong so, r1_stale)
-  evisyn p24_fix/page_check_w2_frame.csv   (tang: N_h, n carry, n moi, n_h, pi_h)
-  evisyn p24_fix/rater1_w2/input_*.csv     (lo cho nguoi cham 1 = actor:assistant: su kien moi + su kien dot 1 da doi noi dung)
+  evisyn fixes/page_check_w2_key.csv     (row_id -> fact_key, dot, row_id dot 1, tang, pi, trong so, r1_stale)
+  evisyn fixes/page_check_w2_frame.csv   (tang: N_h, n carry, n moi, n_h, pi_h)
+  evisyn fixes/rater1_w2/input_*.csv     (lo cho nguoi cham 1 = actor:assistant: su kien moi + su kien dot 1 da doi noi dung)
 """
 import csv, datetime, random, sys
 from collections import Counter, defaultdict
@@ -32,7 +32,7 @@ NOIDUNG = ("quan_he", "quyen", "trang", "muc", "chu_the_id", "chu_the", "doi_tuo
 
 def build_frame(keep_pilot=False):
     """Khung su kien - CHEP NGUYEN logic page_check_sample.main() (dot 1), chi tach thanh ham. Tra (khung, loai).
-    keep_pilot=True chi dung cho do recall (recall_sample.py): giu 29 su kien mau thu P27 vi chung van la noi dung cua do thi."""
+    keep_pilot=True chi dung cho do recall (recall_sample.py): giu 29 su kien mau thu pilot vi chung van la noi dung cua do thi."""
     N = {r["node_id"]: r for r in csv.DictReader((G / "data/graph/nodes.csv").open(encoding="utf-8-sig"))}
     ten = lambda i: (N.get(i, {}).get("node_name") or i)
     pilot = set() if keep_pilot else {(r["quan_he"], r["chu_the_id"], r["doi_tuong_id"]) for r in csv.DictReader((G / "data/vocab/p27_page_check_pilot_20260929.csv").open(encoding="utf-8-sig"))}
@@ -52,13 +52,13 @@ def build_frame(keep_pilot=False):
                     if sub.startswith("DTL_") and obj.startswith("BENH_DTL_CH"): loai["INDICATED_FOR: DTL xep vi vao chuong (cau truc)"] += 1; continue
                     rel = "INDICATED_FOR·bang8" if sub.startswith("VI_") else "INDICATED_FOR·muc"
                 else: rel = t
-                if (t, sub, obj) in pilot: loai[f"{t}: su kien mau thu P27"] += 1; continue
+                if (t, sub, obj) in pilot: loai[f"{t}: su kien mau thu pilot"] += 1; continue
                 key = f"{t}:{sub}>{obj}@{r['edition_id']}" + (f"#{r['role']}" if t in ("ENTERS_MERIDIAN", "ACTS_ON_MERIDIAN") else "")
                 nut = N.get(sub, {})
                 bits = [r.get("quantity", ""), ("vai trò " + r["role"]) if r.get("role") else "", ("điều kiện: " + r["condition"]) if r.get("condition") else "", r.get("reason", ""),
                         nut.get("tieu_de", "") if t in ("HAS_SYMPTOM", "TREATED_BY") else "", nut.get("cong_dung_td", "") if rel == "INDICATED_FOR·muc" else ""]
                 snip = " · ".join(b for b in bits if b)
-            if (t, sub, obj) in pilot: loai[f"{t}: su kien mau thu P27"] += 1; continue
+            if (t, sub, obj) in pilot: loai[f"{t}: su kien mau thu pilot"] += 1; continue
             khung[(s, rel)].append({"fact_key": key, "sach": s, "sach_ten": SACH_TEN[s], "quan_he": rel, "quyen": r["book"], "trang": r["page"],
                                     "muc": f"{r['chapter']} · mục {r['entry_no']}" + (f" · gạch {r['order_no']}" if r.get("order_no") else ""),
                                     "chu_the_id": sub, "chu_the": ten(sub), "doi_tuong_id": obj, "doi_tuong": ten(obj) if obj in N else obj,

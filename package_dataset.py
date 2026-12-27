@@ -29,7 +29,7 @@ def kiem(ten: str, t: str, van_ban: bool = False) -> None:
     if m: sys.exit(f"CON TEN NOI BO trong {ten}: '{m.group(0)}' ... {t[max(0, m.start()-60):m.end()+60]!r}")
 
 # ------------------------------------------------------------------------------------------------------------------------------------------
-# 03/12/2026 (P24 freeze, anh Van): BOOK-LAYER release = paper 24 Section 3.3 layer 1, CC BY-NC 4.0.
+# 03/12/2026 (freeze, anh Van): BOOK-LAYER release = article Section 3.3 layer 1, CC BY-NC 4.0.
 # Run: python package_dataset.py --book-layer <out_dir> [<release_name>]   (folder, not zip; every file listed in MANIFEST.sha256)
 # Kept: active rows of the four books (edition codes below) in the TM core (13 node tables, 18 relation tables) and the book detail tables.
 # Left out: web layer (TRACUUDUOCLIEU / book TCDL), MM vocabularies (ICD-10 VN, ICD-11, HPO, ATC, PubMed, trials), MoH standard lists,
@@ -310,7 +310,7 @@ LICENCE (15 Sep 2026): facts in every table (formulas, herbs, indications, doses
   records, page images and the raw SymMap tables are not distributed. Licence of the generating code: see the repository.
 
 CHANGES (newest first; full log in docs/design_log.md of the repository):
-  2026-12-03 - schema v20, P24 loader fixes: Do Tat Loi table VIII rows (herb -> disease group, 1,449) moved from INDICATED_FOR to
+  2026-12-03 - schema v20, loader fixes: Do Tat Loi table VIII rows (herb -> disease group, 1,449) moved from INDICATED_FOR to
              LISTED_IN_INDEX_GROUP, and the herb -> book chapter rows (753) to LISTED_IN_BOOK_CHAPTER; both record that the book lists the
              herb there, not an indication sentence. The old INDICATED_FOR rows stay in the table as record_status = deprecated. The
              INDICATED_FOR counts in older entries below include these rows. Also: advice clauses in titles kept apart (loi_dan), dose

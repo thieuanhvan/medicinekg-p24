@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
-"""P24 objective validation: paths and readers shared by ov_c1 / ov_c2 / ov_c3 / ov_br / ov_report.
+"""objective validation: paths and readers shared by ov_c1 / ov_c2 / ov_c3 / ov_br / ov_report.
 
-Frozen data = tag p24-freeze-20261203 of <MKG_REPO>, materialised at P24_FROZEN
-(default <P24_LOCAL>/freeze_root): a git worktree at the tag (sparse: no page images, no PDFs) plus the
+Frozen data = tag p24-freeze-20261203 of <MKG_REPO>, materialised at MKG_FROZEN
+(default <MKG_LOCAL>/freeze_root): a git worktree at the tag (sparse: no page images, no PDFs) plus the
 untracked page records of A (ndth/trang, ndth/trang_lap_lai, ndth/bang_vi_trang, hnghia/trang, hnty/trang;
 gitignored, last modified 15-16/09/2026, i.e. unchanged at the freeze). `check_frozen()` verifies the
 table hashes against freeze_tables_20261203.sha256.
 
 DECISIONS:
   D1  The HEAD working tree is NOT used: commit a3f646d (after the tag) changed the tables. The registered helpers
-      in p24_fix/ (page_check_sample, page_check_wave2_sample, recall_sample, recall_match) hard-code
+      in fixes/ (page_check_sample, page_check_wave2_sample, recall_sample, recall_match) hard-code
       G = <MKG_REPO>; their module globals are re-pointed to the frozen root before use
       (`registered_helpers()`), their code is not changed.
   D2  2 of the 155 hashed files differ in the materialised root (data/graph/ten_han_dtl.csv,
@@ -20,9 +20,9 @@ DECISIONS:
       LISTED_IN_INDEX_GROUP) and no content change, so the sheet's display fields are the frozen content;
       the key used for look-ups is new_key when set.
   D5  The worktree has no page images (sparse checkout), and page_check_sample.anh() returns "" for a missing
-      image file. anh() is wrapped: page maps from the frozen root, existence tested under P24_IMAGES
+      image file. anh() is wrapped: page maps from the frozen root, existence tested under MKG_IMAGES
       (default <MKG_REPO>; its images are the ones hashed in freeze_page_images_20261203.sha256).
-  D4  T_C (Tesseract) is read from P24_TC (default <P24_LOCAL>/p24_tc_out/<folder>/<stem>.txt).
+  D4  T_C (Tesseract) is read from MKG_TC (default <MKG_LOCAL>/tc_out/<folder>/<stem>.txt).
 """
 from __future__ import annotations
 
@@ -36,11 +36,11 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-FROZEN = Path(os.environ.get("P24_FROZEN", "./p24_local/freeze_root"))
-OV = Path(os.environ.get("P24_OV", "./paper24/objective_validation"))
-P24FIX = Path(os.environ.get("P24_FIX", str(Path(__file__).resolve().parents[2] / "p24_fix")))
-IMAGES = Path(os.environ.get("P24_IMAGES", "."))
-TC_DIR = Path(os.environ.get("P24_TC", "./p24_local/p24_tc_out"))
+FROZEN = Path(os.environ.get("MKG_FROZEN", "./local/freeze_root"))
+OV = Path(os.environ.get("MKG_OV", "./article/objective_validation"))
+FIXDIR = Path(os.environ.get("MKG_FIX", str(Path(__file__).resolve().parents[2] / "fixes")))
+IMAGES = Path(os.environ.get("MKG_IMAGES", "."))
+TC_DIR = Path(os.environ.get("MKG_TC", "./local/tc_out"))
 C2IN = OV / "c2_inputs"
 FOLDER = {"NDTH": "ndth", "HN": "hnghia", "HNTY": "hnty", "DTL": "dtl"}
 BOOKS = ("NDTH", "HN", "HNTY", "DTL")
@@ -93,15 +93,15 @@ _HELPERS = None
 
 
 def registered_helpers(root: Path = FROZEN):
-    """Import page_check_sample, page_check_wave2_sample, recall_sample, recall_match from p24_fix/ with their
+    """Import page_check_sample, page_check_wave2_sample, recall_sample, recall_match from fixes/ with their
     repository root re-pointed to the frozen root (D1)."""
     global _HELPERS
     if _HELPERS is not None:
         return _HELPERS
-    for p in (str(P24FIX), str(root)):
+    for p in (str(FIXDIR), str(root)):
         if p in sys.path:
             sys.path.remove(p)
-    sys.path.insert(0, str(P24FIX))
+    sys.path.insert(0, str(FIXDIR))
     pcs = importlib.import_module("page_check_sample")
     pcs.G = root; pcs.T = root / "data/tables"; pcs.BOOKS = root / "data/sources/books"
     w2s = importlib.import_module("page_check_wave2_sample")
@@ -203,7 +203,7 @@ def rel_group(rel: str) -> str:
 def w2_facts() -> list[dict]:
     """The 425 registered facts with frozen key, stratum, weights, unit id (D3)."""
     sample = {r["row_id"]: r for r in read_csv(FROZEN / "data/vocab/p24_page_check_w2_20261006_0532.csv")}
-    key = {r["row_id"]: r for r in read_csv(P24FIX / "page_check_w2_key.csv")}
+    key = {r["row_id"]: r for r in read_csv(FIXDIR / "page_check_w2_key.csv")}
     km = {r["row_id"]: r for r in read_csv(OV / "prereg_key_map_frozen_20261203.csv") if r["sample"] == "w2_425"}
     unit_of = {}
     for u in read_csv(C2IN / "p3_units.csv"):
@@ -277,9 +277,9 @@ def unit_frame_facts() -> dict[str, list[dict]]:
 
 
 def recall_facts() -> dict[str, list[dict]]:
-    """recall row_id -> its frozen graph facts (p24_fix/recall_kg_facts.csv; key map: 985 present_unchanged, 1 changed snippet)."""
+    """recall row_id -> its frozen graph facts (fixes/recall_kg_facts.csv; key map: 985 present_unchanged, 1 changed snippet)."""
     out = defaultdict(list)
-    for r in read_csv(P24FIX / "recall_kg_facts.csv"):
+    for r in read_csv(FIXDIR / "recall_kg_facts.csv"):
         out[r["row_id"]].append(r)
     return out
 

@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Do recall P24 (de cuong page_check_protocol_wave2.md muc 7): khop su kien NGUOI chep mu voi su kien DO THI cua 30 muc.
+"""Do recall (de cuong page_check_protocol_wave2.md muc 7): khop su kien NGUOI chep mu voi su kien DO THI cua 30 muc.
 
 Vao:
-  --kg       p24_fix/recall_kg_facts.csv (mac dinh)  su kien do thi cua 30 muc (recall_sample.py)
-  --key      p24_fix/recall_key.csv (mac dinh)       muc -> sach
+  --kg       fixes/recall_kg_facts.csv (mac dinh)  su kien do thi cua 30 muc (recall_sample.py)
+  --key      fixes/recall_key.csv (mac dinh)       muc -> sach
   --human    CSV nguoi chep. Hai dang:
              (a) xuat kho duyet: app_Revision_blind.csv (CS.export_blind) - lay Revision field = su_kien cua bang p24_recall_*, ban moi nhat moi (nguoi, muc);
              (b) tep phang co cot row_id, su_kien, rater (vd. tep thu tong hop).
   --phan-xu  (tuy chon) recall_phan_xu.csv da dien cot phan_xu = khop | khong (sinh boi lan chay truoc); 'khop' duoc tinh vao recall chinh.
-  --out      thu muc ra (mac dinh p24_fix/recall_out/)
+  --out      thu muc ra (mac dinh fixes/recall_out/)
 Ra: recall_results.md, recall_pairs.csv (cap khop), recall_phan_xu.csv (can phan xu: su kien nguoi chua khop + ung vien gan; su kien do thi khong co trong danh sach nguoi).
 
 Khop (mot-mot, tham lam theo diem, trong cung muc): cung quan he (nhom tuong duong) + doi tuong cung KHAI NIEM sau chuan hoa cua chinh do thi:
@@ -201,7 +201,7 @@ def main(argv=None):
         w = csv.writer(fh); w.writerow(["rater", "row_id", "sach", "su_kien_nguoi", "fact_key", "chu_the_do_thi", "doi_tuong_do_thi", "diem"]); w.writerows(pairs)
     with (out / "recall_phan_xu.csv").open("w", newline="", encoding="utf-8-sig") as fh:
         w = csv.writer(fh); w.writerow(["rater", "row_id", "sach", "loai", "dong", "fact_key", "su_kien_do_thi", "jaccard_doi_tuong", "ghi_chu", "phan_xu"]); w.writerows(adj)
-    L = [f"# Đo recall P24 — kết quả `recall_match.py`\n", f"Người chép: {', '.join(raters) or '(không có)'}; tệp người: `{a.human}`; phân xử: `{a.phan_xu or '(chưa)'}`. "
+    L = [f"# Đo recall — kết quả `recall_match.py`\n", f"Người chép: {', '.join(raters) or '(không có)'}; tệp người: `{a.human}`; phân xử: `{a.phan_xu or '(chưa)'}`. "
          f"Dòng sai định dạng (bỏ qua, phải sửa): {len(hong)}.\n",
          "Recall = sự kiện người khớp / mọi sự kiện người (Wilson 95 %); chính = khớp tự động + khớp sau phân xử; cận dưới = chỉ khớp tự động. "
          "Kiểm chéo: tỉ lệ sự kiện đồ thị của các mục đã chép có trong danh sách người.\n",

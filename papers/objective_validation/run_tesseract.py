@@ -1,4 +1,4 @@
-"""Run Tesseract (arbiter text T_C, prereg P24 §4.6) on every page image of the C2 bundle.
+"""Run Tesseract (arbiter text T_C, prereg §4.6) on every page image of the C2 bundle.
 
 Usage: python -I -X utf8 run_tesseract.py <bundle_dir> <out_dir> <tesseract_exe> <tessdata_dir>
 Writes <out_dir>/<book>/<image stem>.txt and <out_dir>/tesseract_run.json (version, params, per-file sha256).

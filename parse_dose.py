@@ -224,7 +224,7 @@ if __name__ == "__main__":
 # khop -> de trong (khong phai 0).
 # ---------------------------------------------------------------------------
 # 'lan', 'lieu', 'moi', 'hoan' khong phai don vi LUONG vat lieu ("do va phoi 9 lan").
-# 03/12/2026 (P24 §0T item 2, pilot A): the second replace never matched (DON_VI continues '|hoàn|lần|(?<=\d)gam…'), so 'lần' stayed a
+# 03/12/2026 (§0T item 2, pilot A): the second replace never matched (DON_VI continues '|hoàn|lần|(?<=\d)gam…'), so 'lần' stayed a
 # quantity unit ('Gai bồ kết chín lần chưng' -> amount '9 lần'). Drop 'lần' explicitly. 'hoàn' is left as it was (not in the fix list; counted in the log).
 DON_VI_LUONG = DON_VI.replace("|liều|mồi|", "|").replace("|hoàn|lần)", ")").replace("|lần|", "|")
 assert "|lần|" not in DON_VI_LUONG and "lần)" not in DON_VI_LUONG
@@ -245,7 +245,7 @@ def ra_gam(so, don_vi):
     f = GAM.get((don_vi or "").strip().lower())
     return round(x * f, 4) if f is not None else ""
 
-# 03/12/2026 (P24 §0T item 2): closed list of words that may stand between a herb name and its own amount (part, state, processing, quality).
+# 03/12/2026 (§0T item 2): closed list of words that may stand between a herb name and its own amount (part, state, processing, quality).
 TU_MO_TA_VI = set("bỏ ruột vỏ lõi hột hạt xơ sao vàng đen cháy tẩm nướng chín sống tươi khô giã nát dập sạch rửa đốt tồn tính già non cả rễ lá "
                   "cành ngọn thái mỏng nhỏ to lớn trắng đỏ tán bột bóc cạo lông đầu chân cánh mắt mấu tốt thật loại thượng hạng ngon chế tứ thất "
                   "gọt gốc thân củ quả tim nhân búp mầm hoa mật gừng giấm rượu muối".split())
@@ -264,7 +264,7 @@ def _chuan_dau(s: str) -> str:
 
 
 def _cau_gia_giam(low: str, p: int) -> tuple[int, bool]:
-    """03/12/2026 (P24 §0T item 2): start of the sentence holding position p, and whether that sentence is a modification sentence
+    """03/12/2026 (§0T item 2): start of the sentence holding position p, and whether that sentence is a modification sentence
     ('Phương trên thêm …', '… gia …', 'Nếu … thì thêm …'). Sentences end at '.' or ';'."""
     s = max(low.rfind(".", 0, p), low.rfind(";", 0, p)) + 1
     seg = low[s:p]
@@ -287,7 +287,7 @@ def tach_luong(nguyen_van: str, ten_vi: list[str]) -> dict:
     for ten in ten_vi:
         if not ten:
             continue
-        # 03/12/2026 (P24 §0T item 2, pilot A Dm): two shapes of an own amount after the herb name.
+        # 03/12/2026 (§0T item 2, pilot A Dm): two shapes of an own amount after the herb name.
         #  (a) separator then amount ('Ngải cứu: 1 nắm', 'Hẹ, 1 nắm giã nát'), unless the name is itself preceded by an amount: then the number
         #      after the comma is the NEXT item's amount printed before its name ('3 lát gừng, 1 quả táo' -> Gừng must not take '1 quả').
         #  (b) no separator, up to 4 intervening words ('Chỉ xác bỏ ruột 2 lạng'); the words may not contain another herb name of the passage
@@ -320,7 +320,7 @@ def tach_luong(nguyen_van: str, ten_vi: list[str]) -> dict:
                 so_min, so_max = so_min + 0.5, so_max + 0.5      # "1 bat ruoi"
             ra[ten] = {"gia_tri": m.group(0).strip(), "so_min": so_min, "so_max": so_max,
                        "don_vi": dv_g.lower(), "chung": 0}
-    # 01/10/2026 (P24 loi con ton, bug 6): moi cum 'đều …' chi ap cho vi nhac TRUOC no (va sau cum 'đều' lien truoc): 'Ba đậu, Hoàng liên đều 5 đồng cân …,
+    # 01/10/2026 (loi con ton, bug 6): moi cum 'đều …' chi ap cho vi nhac TRUOC no (va sau cum 'đều' lien truoc): 'Ba đậu, Hoàng liên đều 5 đồng cân …,
     # lấy hành và muối …' -> hanh, muoi, la ngai KHONG nhan luong chung; 'A, B đều 3 đồng, C, D đều 4 lạng' -> C, D nhan 4 lang (truoc: ca C, D nhan 3 dong).
     # Vi nhac lan dau sau cum 'đều' cuoi cung -> khong luong chung. Vi khong tim thay trong cau: nhan cum dau tien (cach cu).
     cac = []
@@ -339,13 +339,13 @@ def tach_luong(nguyen_van: str, ten_vi: list[str]) -> dict:
         for ten in ten_vi:
             if not ten or ten in ra: continue
             q = low.find(_chuan_dau(ten.lower()))
-            # 03/12/2026 (P24 §0T item 2, pilot A Dm): herb name not found in the passage -> NO shared amount (before: the first shared phrase,
+            # 03/12/2026 (§0T item 2, pilot A Dm): herb name not found in the passage -> NO shared amount (before: the first shared phrase,
             # e.g. 'mỗi vị 2 lạng rưỡi' given to 'Nước gừng' written 'nước cốt gừng' in the text; 'mỗi vị đều nhau' of a modification sentence
             # given to a base herb).
             if q < 0: continue
             hit = next(((p, d) for p, d in cac if p > q), None)
             if not hit: continue
-            # 03/12/2026 (P24 §0T item 2): the shared phrase of a modification sentence ('Phương trên thêm A, B, mỗi vị đều nhau') covers only
+            # 03/12/2026 (§0T item 2): the shared phrase of a modification sentence ('Phương trên thêm A, B, mỗi vị đều nhau') covers only
             # herbs named in that sentence, not base herbs named earlier.
             s, gia_giam = _cau_gia_giam(low, hit[0])
             if gia_giam and q < s: continue

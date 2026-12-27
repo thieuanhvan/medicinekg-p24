@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""P24 objective validation, C2: score the calibration run of each candidate model B.
+"""objective validation, C2: score the calibration run of each candidate model B.
 
 Protocol 4.2 with Amendment 1 S6. Criteria, none of which looks at A's records:
   (a) valid-JSON rate of passes P2 and P3: share of calibration jobs whose RAW output parses with json.loads (a Markdown fence may be stripped, nothing else)

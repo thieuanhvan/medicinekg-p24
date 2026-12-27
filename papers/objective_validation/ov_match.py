@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""P24 objective validation: fact-level matching between a graph fact of A and a fact of B (B_F from pass P3, or
+"""objective validation: fact-level matching between a graph fact of A and a fact of B (B_F from pass P3, or
 B_R from B's page records run through the loader), with the graph's own normalisation (wave-2 protocol section 7,
-code p24_fix/recall_match.py, used unchanged through its ChuanHoa class and its object test).
+code fixes/recall_match.py, used unchanged through its ChuanHoa class and its object test).
 
 A fact here is a dict with chu_the, doi_tuong, group (ov_common.rel_group) and, for graph facts, chu_the_id /
 doi_tuong_id. `Matcher.pair(a, b)` says whether two facts are the same fact; `greedy()` is the one-to-one greedy

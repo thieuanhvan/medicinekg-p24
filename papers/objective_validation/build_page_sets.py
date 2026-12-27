@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""P24 objective validation, C2: build the page set S_C2, the P3 entry units and the 12 calibration pages.
+"""objective validation, C2: build the page set S_C2, the P3 entry units and the 12 calibration pages.
 
-Protocol: paper24/objective_validation/prereg_objective_validation_vi_v3_20261203_0757.md
+Protocol: article/objective_validation/prereg_objective_validation_vi_v3_20261203_0757.md
   section 4.3 (S_C2), 4.2 (calibration), 4.4 (passes), Amendment 1 (S3: S_C2 only, no full-book run).
 
 S_C2 = union of
@@ -11,7 +11,7 @@ S_C2 = union of
       range trang_in..trang_in_cuoi). DTL table VIII facts (INDICATED_FOR.bang8, now LISTED_IN_INDEX_GROUP) have
       no entry: their unit is the cited table page. A fact whose entry number is not a digit (NDTH/HNTY) or is
       empty (HN) also falls back to its cited page; the count is printed;
-  (c) every page of the 30 recall entries (p24_fix/recall_key.csv, trang..trang_cuoi).
+  (c) every page of the 30 recall entries (fixes/recall_key.csv, trang..trang_cuoi).
 Printed pages map to images with the same rule as the app (page_check_sample.anh, page_map.csv per book).
 Each image sha256 is recomputed and checked against freeze_page_images_20261203.sha256.
 
@@ -20,7 +20,7 @@ content images of the book (images that hold at least one book-layer graph fact 
 page range of some entry or fact) that are NOT in S_C2 (S_C2 already holds every recall page). Candidates are
 sorted by image path before rng.sample.
 
-Inputs are read only. Outputs go to paper24/objective_validation/c2_inputs/ (no book text, only ids, labels,
+Inputs are read only. Outputs go to article/objective_validation/c2_inputs/ (no book text, only ids, labels,
 paths and hashes).
 
 Run:  python -I -X utf8 build_page_sets.py
@@ -36,14 +36,14 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 REPO = Path(".")
-OV = Path("./paper24/objective_validation")
-P24FIX = Path("./outputs/reviews/ra_toan_bo_20260929/p24_fix")
+OV = Path("./article/objective_validation")
+FIXDIR = Path("./outputs/reviews/ra_toan_bo_20260929/fixes")
 OUT = OV / "c2_inputs"
 
 SAMPLE = REPO / "data/vocab/p24_page_check_w2_20261006_0532.csv"
 KEYMAP = OV / "prereg_key_map_frozen_20261203.csv"
 RECALL_FROZEN = OV / "prereg_recall_entries_frozen_20261203.csv"
-RECALL_KEY = P24FIX / "recall_key.csv"
+RECALL_KEY = FIXDIR / "recall_key.csv"
 RECALL_SHEET = REPO / "data/vocab/p24_recall_20261006_0532.csv"
 IMG_HASHES = OV / "freeze_page_images_20261203.sha256"
 TABLE_HASHES = OV / "freeze_tables_20261203.sha256"
@@ -53,7 +53,7 @@ CALIB_PER_BOOK = 3
 BOOK_ORDER = ("NDTH", "HN", "HNTY", "DTL")
 FOLDER_OF = {"NDTH": "ndth", "HN": "hnghia", "HNTY": "hnty", "DTL": "dtl"}
 
-sys.path.insert(0, str(P24FIX))
+sys.path.insert(0, str(FIXDIR))
 from page_check_sample import anh  # noqa: E402  same image rule as the app and the registered sampler
 from recall_sample import entry_frame  # noqa: E402  registered entry definition (06/10/2026)
 

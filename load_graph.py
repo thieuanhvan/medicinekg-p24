@@ -102,8 +102,8 @@ def ma(s: str) -> str:
     return re.sub(r"_+", "_", re.sub(r"[^a-z0-9]+", "_", s)).strip("_").upper()
 
 
-# 03/12/2026 (P24 §0W.5 item 5, CPU part): closed cue lists for the safety layer. Changing a list changes the graph: log it in the fix log.
-# TOXIC_HERBS = frozen list of the 26/10/2026 slot-safety pilot (paper24/slot_pilot/slot_safety_pilot_a.py), not extended here.
+# 03/12/2026 (§0W.5 item 5, CPU part): closed cue lists for the safety layer. Changing a list changes the graph: log it in the fix log.
+# TOXIC_HERBS = frozen list of the 26/10/2026 slot-safety pilot (article/slot_pilot/slot_safety_pilot_a.py), not extended here.
 TOXIC_HERBS = ["phụ tử", "ô đầu", "mã tiền", "bán hạ", "nam tinh", "ba đậu", "cam toại", "đại kích", "nguyên hoa", "thương lục", "hoàng nàn", "chu sa",
                "thần sa", "khinh phấn", "thạch tín", "tín thạch", "nhân ngôn", "hùng hoàng", "thủy ngân", "lá ngón", "cà độc dược", "khổ luyện", "xạ can"]
 _RE_VI_DOC = re.compile(r"(?<!\w)(" + "|".join(map(re.escape, TOXIC_HERBS)) + r")(?!\w)")
@@ -177,18 +177,18 @@ RE_NHAN_GOC = re.compile(r"^(Kinh trị|Kinh nghiệm|Truyền trị)\s*[:\-]?\s
 RE_KET_QUA = re.compile(r"(thuốc này|thang này|bài này|phương này|đơn này|\bthời\b|\bthì\b|\bkhỏi\b|\blành\b|công hiệu|hay lắm|rất hay|bảo đảm|tức khắc|liền khỏi|không thành|khó chữa|dễ chữa|không chữa được)", re.I)
 RE_DOI_TUONG = re.compile(r"^(người lớn|trẻ con|trẻ em|con trẻ|đàn bà|phụ nữ|đàn ông|con trai|con gái|sản phụ|người già|người có thai|có thai|thai phụ|trẻ sơ sinh)\b", re.I)
 RE_DAU_VE = re.compile(r"^(hoặc|và|lại|cùng|hay|kèm)\s+", re.I)
-# 03/12/2026 (P24 §0T item 1, pilot A L): a title clause after the first comma that opens with 'không nên' / 'chớ' is a treatment ADVICE
+# 03/12/2026 (§0T item 1, pilot A L): a title clause after the first comma that opens with 'không nên' / 'chớ' is a treatment ADVICE
 # ('không nên chuyên chữa về tỳ vị', 'không nên trừ nhiệt'), not a symptom; it goes to the advice field (node column loi_dan = advice) and
 # never yields a CO_TRIEU_CHUNG edge. Closed list as in §0T; 'cấm' / 'kiêng' / 'đừng' openings are counted in the fix log, not moved.
 RE_LOI_DAN = re.compile(r"^(không nên|chớ)(?!\w)", re.I)
 
 
-# 30/09/2026 (actor:tav chap nhan de xuat cua tro ly; L5 P24): ve in gop MOT cong dung va MOT trieu chung that -> tach thanh hai ve; phan cong dung
+# 30/09/2026 (actor:tav chap nhan de xuat cua tro ly; L5): ve in gop MOT cong dung va MOT trieu chung that -> tach thanh hai ve; phan cong dung
 # vao lop cong_dung (vocab_symptoms.RE_CONG_DUNG), phan trieu chung sinh lai canh CO_TRIEU_CHUNG. Nguyen van tieu_de va trang KHONG doi. Liet ke tung cau, khong luat chung.
 TACH_VE_TAY = {"trừ hư lạnh ở hạ tiêu và tiểu tiện đi luôn": ("trừ hư lạnh ở hạ tiêu", "tiểu tiện đi luôn")}   # NDTH Q.VII 'Bổ ích' muc 5, in 218
 
 
-# 01/10/2026 (loi con ton P24, bug 2): tieu de KHONG mo bang 'Kinh tri' van mang tien to gioi thieu phuong ('Trị …', 'Lại có phương …', 'Các phương kinh
+# 01/10/2026 (loi con ton, bug 2): tieu de KHONG mo bang 'Kinh tri' van mang tien to gioi thieu phuong ('Trị …', 'Lại có phương …', 'Các phương kinh
 # nghiệm chữa …', 'Truyền phương trị …', 'Nghiệm phương có tác dụng …') -> boc tien to khi chuan hoa ten chung (node_name); nguyen van giu o tieu_de.
 # Moi mau phai ket thuc bang dong tu chua / tri / co tac dung / dung de (hoac 'Lai co phuong'), de khong boc 'Phương thuốc phòng ngừa …' thanh rong.
 RE_TIEN_TO_TIEU_DE = [
@@ -211,7 +211,7 @@ RE_PHI_Y_TE = re.compile(r"^(duốc cá|đánh bả cá|diệt (côn trùng|ru�
 
 
 def chia_vi_bien_the(ph: dict) -> tuple[dict, dict]:
-    """01/10/2026 (bug 6, P24 loi con ton): ban ghi trang NDTH liet ke o ph['vi'] ca vi chi thuoc bien the (gia_them). Tra ve
+    """01/10/2026 (bug 6, loi con ton): ban ghi trang NDTH liet ke o ph['vi'] ca vi chi thuoc bien the (gia_them). Tra ve
     (bt_cua, dk_trich): bt_cua = {ten vi: (k, 'gia_them' | 'theo_cau')} - vi KHONG thuoc bai goc: (a) vi co trong gia_them[k].vi; (b) vi chi duoc nhac lan dau
     SAU vi gia them dau tien cua bien the k, trong pham vi cau bien the (toi vi gia them cua bien the k+1; neu cau bien the nam trong ngoac thi toi dau dong ngoac).
     dk_trich = {k: (dieu_kien, ly_do)}: 'có phương (gia)' -> 'không nêu điều kiện' (sach khong neu dieu kien); dieu kien rong -> trich cum 'nếu / như / hoặc … thì'
@@ -323,7 +323,7 @@ def tach_tieu_de(tieu_de: str) -> dict:
             ra["ket_qua"].append(md.group(1)); v2 = v2[:md.start()].strip()
         if cd or RE_MO_CONG_DUNG.search(v2):
             cd = True; ra["ket_qua"].append(v2); continue
-        if RE_LOI_DAN.match(v2):   # 03/12/2026 (P24 §0T item 1): 'không nên trừ nhiệt', 'chớ …' = treatment advice, not a symptom -> loi_dan, no CO_TRIEU_CHUNG
+        if RE_LOI_DAN.match(v2):   # 03/12/2026 (§0T item 1): 'không nên trừ nhiệt', 'chớ …' = treatment advice, not a symptom -> loi_dan, no CO_TRIEU_CHUNG
             ra["loi_dan"].append(v2); continue
         if RE_KET_QUA.search(v2): ra["ket_qua"].append(v2)
         elif RE_DOI_TUONG.match(v2): ra["doi_tuong"].append(v2)
@@ -410,7 +410,7 @@ def tach_tinh_vi_dtl(van: str, van_qk: str = "", ten: str = "") -> dict:
     return {"tinh": tinh, "vi": "; ".join(vi), "doc": doc, "kinh": kinh, "kinh_van": "; ".join(kv)}
 
 def bo_phan_dtl(r: dict) -> tuple[dict, dict]:
-    """01/10/2026 (bug 5, P24 loi con ton): muc Do Tat Loi co nhieu bo phan (thit / gan / tiet de; la sen / lien phong; qua lau bi / nhan) nhung cau quy kinh /
+    """01/10/2026 (bug 5, loi con ton): muc Do Tat Loi co nhieu bo phan (thit / gan / tiet de; la sen / lien phong; qua lau bi / nhan) nhung cau quy kinh /
     chu tri chi noi cho MOT bo phan. Luoc do khong co khai niem bo phan tren canh (INDICATED_FOR / ENTERS_MERIDIAN), nen KHONG tach nut: tra ve bo phan de ghi vao
     reason + co can xem tren nut muc. -> (kinh_bp {id kinh: bo phan}, tc_bp {ve chu tri: bo phan}).
     Chu ngu cua cau 'X vị …, tính …, vào … kinh' (cau 'vào … kinh' dung rieng thi lay chu ngu cau truoc); ve chu tri: dau ngoac cuoi '(thịt)' / '(gan)' hoac
@@ -798,9 +798,9 @@ def main() -> int:
     phong_benh, chan_doan, hinh_ve, ke_toan, phep_chua = [], [], [], [], []
     sau_dung_thuoc = []
     cam_ky = []           # bang rieng (12/09/2026), xem chu thich noi ghi
-    # 03/12/2026 (P24 §0T item 3): curated supplement of prohibitions missed by the page records, keyed (trang_pdf, muc, phuong order)
+    # 03/12/2026 (§0T item 3): curated supplement of prohibitions missed by the page records, keyed (trang_pdf, muc, phuong order)
     CAM_BO_SUNG: dict = {}; n_cam_bo_sung = 0
-    buoc_che_tho = []     # 03/12/2026 (P24 §0W.5 item 5): every NDTH bao_che.buoc step with its doi_tuong; filtered to toxic herbs before writing
+    buoc_che_tho = []     # 03/12/2026 (§0W.5 item 5): every NDTH bao_che.buoc step with its doi_tuong; filtered to toxic herbs before writing
     _fbs = CURATED / "prohibitions_supplement_20261203.csv"
     if _fbs.exists():
         for _r in csv.DictReader(_fbs.open(encoding="utf-8-sig")):
@@ -945,7 +945,7 @@ def main() -> int:
                 g.nut[cid]["tieu_de"] = m["tieu_de"]
                 g.nut[cid]["doi_tuong"] = " | ".join(tt_["doi_tuong"])
                 g.nut[cid]["ket_qua_hua"] = " | ".join(tt_["ket_qua"])
-                g.nut[cid]["loi_dan"] = " | ".join(tt_["loi_dan"])   # 03/12/2026 (P24 §0T item 1): advice clauses of the title (TMIndication.advice)
+                g.nut[cid]["loi_dan"] = " | ".join(tt_["loi_dan"])   # 03/12/2026 (§0T item 1): advice clauses of the title (TMIndication.advice)
                 g.nut[cid]["can_kiem"] = "tach_tieu_de" if (tt_["trieu_chung"] or tt_["doi_tuong"] or tt_["ket_qua"] or tt_["loi_dan"]) else ""
                 if RE_PHI_Y_TE.match(tt_["chung_chinh"]): g.nut[cid]["can_kiem"] = "phi_y_te"   # 01/10/2026 (bug 4): 'trừ muỗi' - cong dung phi y te, khong phai chi dinh chua benh
                 # NUT BENH (chuong): tu truong `benh` cua trang, truoc day chi la
@@ -1109,7 +1109,7 @@ def main() -> int:
                 ngoi = "1" if (ph.get("nguoi_lam") or ph.get("nguoi_nhan")) else "0"
                 vai_cua: dict[str, tuple[str, str]] = {}  # ten vi -> (vai_tro, ghi)
                 luong_cua = tach_luong(nguyen_van_cua(ph), [ten_vi(v) for v in ph.get("vi", [])])
-                # 01/10/2026 (bug 6, P24 loi con ton): ban ghi trang liet ke o `vi` CA vi cua bien the ('Có phương gia Khương hoàng', 'nếu đau thì gia Xạ hương')
+                # 01/10/2026 (bug 6, loi con ton): ban ghi trang liet ke o `vi` CA vi cua bien the ('Có phương gia Khương hoàng', 'nếu đau thì gia Xạ hương')
                 # -> bai goc KHONG mang vi chi thuoc gia_them; vi chi duoc nhac SAU vi gia them trong cung cau bien the ('… hòa giấm …, … hòa với rượu') cung thuoc bien the.
                 bt_cua, dk_trich = chia_vi_bien_the(ph)
                 for v in ph.get("vi", []):
@@ -1178,7 +1178,7 @@ def main() -> int:
                 # BENH NHAN, song song voi lop bao che (buoc tren VAT LIEU). Khong
                 # sinh canh: mot buoc khong phai quan he giua hai thuc the. Vao
                 # PNML nhu chuyen tiep "[BN] ..." (export_pnml.py).
-                # 03/12/2026 (P24 §0W.5 item 5): keep the parsed preparation steps (page record bao_che.buoc) for the toxic-herb step table.
+                # 03/12/2026 (§0W.5 item 5): keep the parsed preparation steps (page record bao_che.buoc) for the toxic-herb step table.
                 _bc = ph.get("bao_che")
                 for b_ in ((_bc.get("buoc") or []) if isinstance(_bc, dict) else []):
                     _dt = b_.get("doi_tuong") or []
@@ -1233,7 +1233,7 @@ def main() -> int:
                         "nguyen_van": e.get("nguyen_van", ""),
                         "ma_nguon": MA_NGUON, "quyen": quyen, "chuong": benh,
                         "muc": str(so), "thu_tu": str(j), "trang": ti})
-                # 03/12/2026 (P24 §0T item 3): prohibitions the page record missed (pilot A M_flag reads + the 'dam duc' item dropped from an
+                # 03/12/2026 (§0T item 3): prohibitions the page record missed (pilot A M_flag reads + the 'dam duc' item dropped from an
                 # avoidance list). Curated file keyed by (pdf page, entry, formula order); id CK_<pid>_S<k> so it never collides with page-record ids.
                 for k, e in enumerate([x for x in CAM_BO_SUNG.get((int(tp), str(so), j), []) if x["chuong"] in ("", benh)], 1):   # chuong: page 318 holds two chapters with entries 1-2
                     cam_ky.append({
@@ -1596,7 +1596,7 @@ def main() -> int:
             if vid not in g.nut:
                 g.them_nut(vid, ten, "VI_THUOC"); g.nut[vid]["can_kiem"] = "dtl"; g.nut[vid]["loai_tv"] = "vi_thuoc"; n_dtl_vi += 1
             trang_bang = str(DTL_IN.get(int(r["pdf_bang"]), ""))
-            # 03/12/2026 (P24 §0W.5 item 4, reviewer 3): a table VIII row says the author LISTED the herb under a printed index group, not that the
+            # 03/12/2026 (§0W.5 item 4, reviewer 3): a table VIII row says the author LISTED the herb under a printed index group, not that the
             # herb is indicated for a disease (groups mix diseases, actions and 'giai doc / thuoc co doc'). The row moves out of CHU_TRI
             # (INDICATED_FOR) into its own relation XEP_NHOM_BANG = LISTED_IN_INDEX_GROUP; same coordinates (page of the table, muc = group.row,
             # reason = monograph page), so a sampled fact (herb, group, page) maps one-to-one onto the new row (prereg v3, Sua doi 1 S4).
@@ -1629,7 +1629,7 @@ def main() -> int:
         def _tp_dtl(txt):
             """'ich mau 800 g; ngai cuu 200 g; ta duoc (xiro) vua du 1000 g' -> [(ten, luong)] ; bo ve khong phai vi (nuoc, cach lam)."""
             out = []; _tp_dtl.alt = []
-            # 01/10/2026 (bug 1, P24 loi con ton): 'hoặc' = LUA CHON, khong phai hai vi. Tach ';' chi ngoai ngoac; '(hoặc …)' bo khoi ten vi;
+            # 01/10/2026 (bug 1, loi con ton): 'hoặc' = LUA CHON, khong phai hai vi. Tach ';' chi ngoai ngoac; '(hoặc …)' bo khoi ten vi;
             # 'hoa hoặc lá cà độc dược' -> mot vi (cà độc dược), bo phan thay the ghi dau; 'sacarin hoặc đường' -> vi in truoc; '40 hoặc 60 g' -> luong thay the.
             # Moi lua chon ghi vao _tp_dtl.alt (bo nap chep sang other_clauses + needs_review cua PHUONG_DTL_*), khong sinh canh GOM thu hai.
             _ds, _buf, _sau = [], "", 0
@@ -1670,7 +1670,7 @@ def main() -> int:
                 cac = [t.strip() for t in re.split(r"\s*,\s*", ten)] if "," in ten else [ten]   # 'ich mau, huong phu, ngai cuu moi thu 2 g' -> luong chung
                 for ten in cac:
                     for _ in range(3): ten = re.sub(r"\s+(tứ chế|thất chế|sao vàng|sao đen|tán nhỏ|tán bột|giã nhỏ|giã nát|sấy khô|phơi khô|thái mỏng|bỏ vỏ|bóc vỏ|rửa sạch|thiêu tồn tính|đốt tồn tính|thái nhỏ|đã chế|bỏ đầu chân|bỏ hột|bỏ cuống|bỏ rễ con|bỏ rễ|tươi|khô|sao|chế|sống|nướng|nghiền|nấu|nước)$", "", ten, flags=re.I).strip(" ,")
-                    ten = re.sub(r"^(bột|lá|rễ|hạt|hoa|quả|vỏ|củ|cành|thân|dây|cây|nhân(?! sâm)|toàn cây|dịch chiết|đọt|nhựa|dầu)\s+(?=\S)", "", ten, flags=re.I) if len(ten.split()) > 2 else ten   # 'bot ban ha' -> 'ban ha' (giu ten 2 tu nhu 'la mong tay' nguyen); 01/10/2026: 'nhân sâm' la ten vi, khong phai bo phan 'nhân' (P24 p24v:011)
+                    ten = re.sub(r"^(bột|lá|rễ|hạt|hoa|quả|vỏ|củ|cành|thân|dây|cây|nhân(?! sâm)|toàn cây|dịch chiết|đọt|nhựa|dầu)\s+(?=\S)", "", ten, flags=re.I) if len(ten.split()) > 2 else ten   # 'bot ban ha' -> 'ban ha' (giu ten 2 tu nhu 'la mong tay' nguyen); 01/10/2026: 'nhân sâm' la ten vi, khong phai bo phan 'nhân' (p24v:011)
                     ten = ten.strip()
                     if not ten or len(ten) > 60 or not re.search(r"[a-zA-ZÀ-ỹ]", ten): continue
                     out.append((ten[0].upper() + ten[1:], luong + (" (mỗi vị)" if len(cac) > 1 and luong else "")))
@@ -1684,7 +1684,7 @@ def main() -> int:
             if chid not in g.nut:
                 g.them_nut(chid, f"Chương {so_ch}: {_CH.get(so_ch, '')}", "BENH"); g.nut[chid].update({"loai_tv": "chuong_dtl", "ve_khac": "mục sách (chương của Đỗ Tất Lợi), không phải bệnh danh", "tieu_de": _CH.get(so_ch, "")})
             ten = r["ten_vi"].strip(); nid = f"DTL_{int(r['stt']):03d}"
-            # 30/09/2026 (L1 DTL, P24 fix_plan): muc dai nhieu trang -> page cua canh = trang DAU muc; ghi khoang trang vao reason (khong doi schema; muc_vi.csv khong co trang cho tung ve)
+            # 30/09/2026 (L1 DTL, fix_plan): muc dai nhieu trang -> page cua canh = trang DAU muc; ghi khoang trang vao reason (khong doi schema; muc_vi.csv khong co trang cho tung ve)
             _kt = f"; mục in tr. {r['trang_in']}–{r['trang_in_cuoi']}, page = trang đầu mục" if r["trang_in_cuoi"] and r["trang_in_cuoi"] != r["trang_in"] else ""
             g.them_nut(nid, ten, "VI_THUOC")
             g.nut[nid].update({"ten_vi": (r["ten_khac"][:300] or ten), "ten_khoa_hoc": r["ten_khoa_hoc"][:200], "ho_thuc_vat": r["ho"][:120], "bo_phan_in": r["bo_phan_dung"][:300], "bo_phan": ma_bo_phan(r["bo_phan_dung"]), "loai_tv": "muc_dtl",
@@ -1704,7 +1704,7 @@ def main() -> int:
             def _canh_d(s, p, t, **k):
                 g.them_canh(s, p, t, **{**TOA, **k}); kh = (s, p, t)
                 if kh in g.canh: g.canh[kh]["ma_nguon"] = "DTL"
-            # 03/12/2026 (P24 reviewer R1 item 4, actor:tav approved): monograph -> book chapter is structure (where the author placed the entry),
+            # 03/12/2026 (reviewer R1 item 4, actor:tav approved): monograph -> book chapter is structure (where the author placed the entry),
             # not an indication claim; moved out of CHU_TRI (INDICATED_FOR) into XEP_CHUONG_SACH = LISTED_IN_BOOK_CHAPTER, same coordinates.
             _canh_d(nid, "XEP_CHUONG_SACH", chid, thu_tu="0", ly_do="tác giả xếp vị vào chương" + _kt)
             k_ = 0
@@ -2243,14 +2243,14 @@ def main() -> int:
     # 01/10/2026 (bug 5): muc DTL co cau quy kinh / chu tri chi cua mot bo phan -> co 'bo_phan' (bo phan ghi o reason cua tung canh); khong de len co khac (dtl_khong_khop...)
     for nid_, bps_ in locals().get("bp_dtl", {}).items():
         if nid_ in g.nut and not g.nut[nid_].get("can_kiem"): g.nut[nid_]["can_kiem"] = "bo_phan"
-    # 03/12/2026 (P24 §0W.5 item 5, CPU part): page-anchored toxicity flag on TMHerb. Only rows whose toxicity text comes from a printed
+    # 03/12/2026 (§0W.5 item 5, CPU part): page-anchored toxicity flag on TMHerb. Only rows whose toxicity text comes from a printed
     # glossary / monograph page (trang_td filled) get a flag; web pages (no page) stay empty. Closed cue list, see co_doc_tu().
     n_co_doc = Counter()
     for n_ in g.nut.values():
         if n_["entity_type"] == "VI_THUOC" and n_.get("doc_td") and n_.get("trang_td"):
             n_["co_doc"] = co_doc_tu(n_["doc_td"]); n_co_doc[n_["co_doc"] or "?"] += 1
     print(f"  co_doc (toxicity_flag, page-anchored): {dict(n_co_doc)}")
-    # 03/12/2026 (P24 §0W.5 item 12): tags. thu_y = veterinary section E of Hoat Nhan Toat Yeu (chapter ve_khac 'E - Thu y'), propagated to the
+    # 03/12/2026 (§0W.5 item 12): tags. thu_y = veterinary section E of Hoat Nhan Toat Yeu (chapter ve_khac 'E - Thu y'), propagated to the
     # chapter's indications (THUOC_BENH) and their formulas (DIEU_TRI_BANG); ngoac_vuong = a square-bracket insertion in the printed name / title
     # (NDTH / HNTY entries; editorial marker nodes and Do Tat Loi monographs excluded, their brackets are not a translator gloss).
     _ty = {k for k, n_ in g.nut.items() if n_["entity_type"] == "BENH" and str(n_.get("ve_khac", "")).startswith("E - Thú y")}
@@ -2265,7 +2265,7 @@ def main() -> int:
         if tags:
             n_["nhan_gan"] = ";".join(tags); n_tag.update(f"{t}:{n_['entity_type']}" for t in tags)
     print(f"  nhan_gan (tags): {dict(n_tag)}")
-    # 03/12/2026 (P24 §0W.5 item 5): preparation steps of toxic herbs (NDTH page records). Toxic = closed list TOXIC_HERBS (frozen in the 26/10
+    # 03/12/2026 (§0W.5 item 5): preparation steps of toxic herbs (NDTH page records). Toxic = closed list TOXIC_HERBS (frozen in the 26/10
     # slot-safety pilot) or the herb node carries the page-anchored co_doc = 1. One row per (step, toxic herb named in doi_tuong).
     buoc_che_doc = []; _dem_bcd = Counter()
     for r in buoc_che_tho:
@@ -2287,7 +2287,7 @@ def main() -> int:
              "tinh_td", "vi_td", "khi_td", "doc_td", "cong_dung_td", "bao_che_td", "trang_td",   # v4 quyen 499 vi NDTH (15/09)
              "gbif_khoa", "gbif_ten", "gbif_khop",   # v11 20:20: GBIF cho trang web (load_web_gbif.py)
              "tac_pham_goc",
-             "loi_dan", "co_doc", "lieu_g_min", "lieu_g_max", "lieu_can_xem", "nhan_gan"]   # 09/12/2026 (Lop 4): lieu ngay ra gam (herb_dose.py)   # 03/12/2026 (P24): advice clauses of a title, page-anchored toxicity flag, tags   # 17/09/2026 20:40: tac pham goc cua bai (web origin_work) - truoc day gan vao nut nhung KHONG co trong COT_N nen bi DictWriter bo (108/108 trong)
+             "loi_dan", "co_doc", "lieu_g_min", "lieu_g_max", "lieu_can_xem", "nhan_gan"]   # 09/12/2026 (Lop 4): lieu ngay ra gam (herb_dose.py)   # 03/12/2026 (): advice clauses of a title, page-anchored toxicity flag, tags   # 17/09/2026 20:40: tac pham goc cua bai (web origin_work) - truoc day gan vao nut nhung KHONG co trong COT_N nen bi DictWriter bo (108/108 trong)
     COT_E = ["source", "predicate", "target", "ma_nguon", "quyen", "chuong", "muc",
              "thu_tu", "trang",
              "cach_lay", "nhan_goc", "ma_tham_dinh", "duong_dung",
@@ -2310,10 +2310,10 @@ def main() -> int:
         for ten_b in (n.get("node_name"), n.get("ten_vi"), n.get("ten_chuan")):
             if ten_b: benh_theo_quyen.setdefault((q, ten_b), nid)
 
-    # 30/09/2026 (L6 mo rong cho bang chi tiet, P24 L2 + quyet dinh phep_tri cua actor:tav): so tung o cua bang chi tiet voi tep cua lan chay truoc.
+    # 30/09/2026 (L6 mo rong cho bang chi tiet, L2 + quyet dinh phep_tri cua actor:tav): so tung o cua bang chi tiet voi tep cua lan chay truoc.
     # O doi -> sua_boi = actor:assistant, sua_luc = hom nay + mot dong data/graph/log/loader_changes.csv / o; hang moi -> insert; hang mat ->
     # deprecate. Hang khong doi giu dau moi hon cua lan truoc.
-    # 30/09/2026 11:20 (buoc 0 kiem trang P24): mo rong tu prohibitions.csv sang MOI bang chi tiet loader ghi (tru nodes/edges da co L6 rieng).
+    # 30/09/2026 11:20 (buoc 0 kiem trang): mo rong tu prohibitions.csv sang MOI bang chi tiet loader ghi (tru nodes/edges da co L6 rieng).
     # Khoa: `ma` (tu sinh qua KHOA_TU_SINH hoac co san); bang khong co `ma` dung khoa tu nhien trong KHOA_DIF (da kiem duy nhat 30/09).
     # Hang mang phan quyet NGUOI (sua_boi khac actor:assistant / nhap_boi, vd sources.csv doc tu curated): phan quyet moi -> giu nguoi lam actor;
     # phan quyet cu -> giu dau nguoi tren hang, o doi ghi actor:assistant (cung quy tac voi nodes/edges).
@@ -2653,7 +2653,7 @@ def main() -> int:
     # 22/09/2026 05:30: NGAY TAO KHONG TROI. nhap_luc cua canh tu vung / nut khai niem lay theo mtime tep tu vung (sinh lai moi lan chay) -> sang ngay moi
     # created_date > updated_date (phan quyet 21/09) va check_physical vo. Nay: (1) giu nhap_luc cu neu nut / canh da co trong nodes.csv / edges.csv cua lan chay
     # truoc (min cua hai gia tri) - ngay tao la ngay dong xuat hien lan dau; (2) khong bao gio tao sau sua (nhap_luc <= sua_luc).
-    # 30/09/2026 (L6, P24 fix_plan): doc CA HANG cua lan chay truoc (khong chi nhap_luc) de so gia tri cu / moi o buoc duoi.
+    # 30/09/2026 (L6, fix_plan): doc CA HANG cua lan chay truoc (khong chi nhap_luc) de so gia tri cu / moi o buoc duoi.
     def _khoa_canh(r):   # cung khoa voi g.canh (them_canh): BAC them can_cu, QUY_KINH them vai_tro
         return (r["source"], r["predicate"], r["target"]) + ((r.get("can_cu", ""),) if r["predicate"] == "BAC" else (r.get("vai_tro", ""),) if r["predicate"] in ("QUY_KINH", "TAC_DONG_KINH") else ())
     def _cu_hang(ten, khoa):
@@ -2771,10 +2771,10 @@ def main() -> int:
     ghi("procedure_steps.csv", ["phuong", "tt", "dong_tac", "vi_tri", "so_moi", "nguoi_lam",
                           "nguoi_lam_ghi", "dieu_kien", "chi_tiet", "ma_nguon", "quyen",
                           "chuong", "muc", "thu_tu", "trang"], thu_thuat)
-    # 03/12/2026 (P24 §0W.5 item 5): safety_class on every prohibition row (after entry-level rows were appended), closed rules in nhom_an_toan_tu().
+    # 03/12/2026 (§0W.5 item 5): safety_class on every prohibition row (after entry-level rows were appended), closed rules in nhom_an_toan_tu().
     for r in cam_ky: r["nhom_an_toan"] = nhom_an_toan_tu(r)
     print(f"  nhom_an_toan: {dict(Counter(r['nhom_an_toan'] or '-' for r in cam_ky))}")
-    ghi("toxic_processing_steps.csv", ["ma", "phuong", "vi", "ten_vi", "tt", "dong_tac", "chi_tiet", "tac_nhan", "ma_nguon", "quyen", "chuong", "muc", "thu_tu", "trang"], buoc_che_doc)   # 03/12/2026 P24 §0W.5 item 5
+    ghi("toxic_processing_steps.csv", ["ma", "phuong", "vi", "ten_vi", "tt", "dong_tac", "chi_tiet", "tac_nhan", "ma_nguon", "quyen", "chuong", "muc", "thu_tu", "trang"], buoc_che_doc)   # 03/12/2026 §0W.5 item 5
     ghi("prohibitions.csv", ["ma", "phuong", "muc_id", "vi", "ten_vi", "pham_vi", "loai", "nhom_an_toan",
                        "chu_the", "chu_the_ghi", "dieu_kien", "dieu_kien_ghi", "dieu_kien_nv", "thoi_han",
                        "co_che", "danh_sach_mo", "mo_ta", "nguyen_van", "ma_nguon", "quyen",

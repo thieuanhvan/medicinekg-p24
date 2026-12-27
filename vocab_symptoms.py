@@ -21,13 +21,13 @@ RE_GIAI_THICH = re.compile(r"^(đó là|tức là|gọi là|là do|là vì|vì|d
 RE_TIEN_LUONG = re.compile(r"(gần chết|sắp chết|muốn chết|sắp nguy|nguy cấp|nguy kịch|không chịu nổi|để lâu sẽ|lâu ngày không khỏi|không khỏi|khó chữa|dễ chữa|chết|sống được|nguy đến tính mạng|rất nguy)", re.I)
 BO_PHAN = {"lưng", "bụng", "mặt", "đầu", "ngực", "sườn", "chân", "tay", "mắt", "miệng", "họng", "cổ", "gối", "vai", "lưỡi", "răng", "tai", "mũi", "bụng dưới", "eo lưng", "chính giữa", "hai bên", "một bên", "bên trái", "bên phải", "trong họng", "dưới tim", "trên", "dưới", "trong", "ngoài", "vú", "dái", "hậu môn", "rốn"}
 
-# 30/09/2026 (L5, P24 fix_plan): lop HEP 'cong_dung' - ve la cong nang / tac dung cua thuoc ("có tác dụng trừ độc", "lợi tiểu", "an thần"), khong phai
+# 30/09/2026 (L5, fix_plan): lop HEP 'cong_dung' - ve la cong nang / tac dung cua thuoc ("có tác dụng trừ độc", "lợi tiểu", "an thần"), khong phai
 # trieu chung / benh. Liet ke tung dong tu, khong bat ca tien to rong nhu RE_BO_VE cua bo nap. Bao ve ten benh / ve nhan qua: 'tiêu khát', 'tiêu hóa kém',
 # 'tiêu chảy', 'hoạt tinh', 'sinh …' (sinh ho, sinh vàng da), 'ôn dịch' khong bao gio vao lop nay.
 RE_CONG_DUNG = re.compile(r"^(có tác dụng|bổ( |$|\()|trừ\b|tán trừ|giải (độc|rượu|biểu|nhiệt|khí|cảm|thử)|giảm đau|lợi (tiểu|trường|thủy|sữa|mật)|"
                           r"tiêu (thực|thũng|thúng|thủy|tích|đàm|đờm|độc)|hút mủ|lên da non|sát trùng|an thần|cầm (máu|sữa))", re.I)
 RE_CONG_DUNG_BAO_VE = re.compile(r"^(tiêu (khát|hóa|hoá|chảy)|hoạt tinh|sinh\b|ôn dịch)", re.I)
-# 01/10/2026 (P24 loi con ton, bug 3): mo rong lop cong_dung bang DANH SACH TUNG CUM (khop tron ca ve, khong phai tien to rong) - cong nang / loi hua hieu qua
+# 01/10/2026 (loi con ton, bug 3): mo rong lop cong_dung bang DANH SACH TUNG CUM (khop tron ca ve, khong phai tien to rong) - cong nang / loi hua hieu qua
 # con nam o lop trieu_chung sau L5 (vd NDTH Q.VII 'Bổ ích' muc 5: ích khí, cường âm, nở da thịt, uống lâu sẽ thấy hay). Ngoai le co chu dich (van la trieu chung /
 # benh / nguyen nhan): 'cường dương', 'tả', 'tả lỵ', 'hạ bộ …', 'cứng đau', 'cứng như đá…', 'làm cho bế tắc / bụng dạ buồn bực / người kinh sợ / nóng rét / phiền khát',
 # 'làm việc quá sức', 'thêm cảm mạo…', 'uống nhiều (nước)…', 'kích thích đau đớn…'; cum 'sinh …' va ten benh (tiêu khát, hoạt tinh …) da duoc RE_CONG_DUNG_BAO_VE bao ve.

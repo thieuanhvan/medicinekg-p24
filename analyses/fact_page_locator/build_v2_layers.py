@@ -1,7 +1,7 @@
-"""Dựng 3 bảng lớp mới cho bản phát hành P24 v2 (nháp). KHÔNG sửa bảng v1."""
+"""Dựng 3 bảng lớp mới cho bản phát hành v2 (nháp). KHÔNG sửa bảng v1."""
 import os
 import csv,json,sys,collections,re
-B=(os.environ.get("P24_DIR", "./paper24") + "/"); V=B+"release/_staging_p24_v2_20261227/csv/"
+B=(os.environ.get("MKG_DIR", "./article") + "/"); V=B+"release/_staging_v2_20261227/csv/"
 REL=B+"release/p24_v1_20261203/csv/"
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import binomial

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""P24 objective validation, C2: run model B (open-weight VLM, another family than A) on the page images.
+"""objective validation, C2: run model B (open-weight VLM, another family than A) on the page images.
 
 Runs ON THE RENTED GPU MACHINE (secure cloud only), from the unpacked upload bundle. Protocol section 4.4:
   * vLLM offline inference, greedy decoding (temperature 0), one run per job, no re-runs to pick a nicer output;

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""P24 objective validation: the fixed text-normalisation rules of protocol section 2 (norm L0/L1/L2),
+"""objective validation: the fixed text-normalisation rules of protocol section 2 (norm L0/L1/L2),
 the quantity rule, the loader-label strip list, the 12-meridian alias table and the string distances
 used by C1 (section 3.4), the adjudication score s(x) (section 4.6) and the alignment rules (section 4.5).
 

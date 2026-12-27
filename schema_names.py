@@ -43,8 +43,8 @@ QUAN_HE = {
     # v12 17/09/2026 20:30 (anh Van: lop DUOC LUAN tung vi - Khi vi / Chu dung / Hop dung / Ky dung / Cach che / Nhan xet; header-only cho toi khi co nguon ngoai HTLO):
     "TUONG_TAC": "INTERACTS_WITH",  # vi -> vi: so / o / phan / sat / giai_doc / ky / hop_dung (that tinh hoa hop + cap vi co hieu qua), tuong_tac + hieu_qua + ly_do
     "CHU_TRI": "INDICATED_FOR",     # vi -> trieu chung / benh nhu in (Chu dung cua duoc luan); vai_tro = chu_tri | kiem_tri | don_phuong; TMSymptom chuan hoa qua CHUAN_HOA
-    "XEP_CHUONG_SACH": "LISTED_IN_BOOK_CHAPTER",   # v20 03/12/2026 (P24 R1 item 4): muc Do Tat Loi DTL_<stt> -> chuong sach BENH_DTL_CH_* (cau truc, truoc day CHU_TRI)
-    "XEP_NHOM_BANG": "LISTED_IN_INDEX_GROUP",   # v20 03/12/2026 (P24 §0W.5 item 4): Do Tat Loi bang VIII - tac gia XEP vi vao mot nhom cua bang tra in (khong phai chu tri); truoc day nam trong CHU_TRI
+    "XEP_CHUONG_SACH": "LISTED_IN_BOOK_CHAPTER",   # v20 03/12/2026 (R1 item 4): muc Do Tat Loi DTL_<stt> -> chuong sach BENH_DTL_CH_* (cau truc, truoc day CHU_TRI)
+    "XEP_NHOM_BANG": "LISTED_IN_INDEX_GROUP",   # v20 03/12/2026 (§0W.5 item 4): Do Tat Loi bang VIII - tac gia XEP vi vao mot nhom cua bang tra in (khong phai chu tri); truoc day nam trong CHU_TRI
 }
 # bang chi tiet data/graph/<ten>.csv -> ten bang tieng Anh (se la nhan neu reify; trung ten goi OSF)
 BANG_CHI_TIET = {
@@ -65,7 +65,7 @@ BANG_CHI_TIET = {
     "plates": "TMPlate",
     "cross_references": "CrossReference",
     "source_sections": "SourceSection",
-    "toxic_processing_steps": "TMToxicHerbProcessingStep",   # v20 03/12/2026 (P24 §0W.5 item 5): buoc bao che (ban ghi trang NDTH) cua vi doc   # v12 20:30: tung MUC nguyen van cua mot muc tu (bai thuoc / vi / benh) trong nguon: Thanh phan, Dang bao che, Chi dinh, Lieu dung, Gia giam, Khi vi, Chu dung, Hop dung, Ky dung, Cach che, Nhan xet...
+    "toxic_processing_steps": "TMToxicHerbProcessingStep",   # v20 03/12/2026 (§0W.5 item 5): buoc bao che (ban ghi trang NDTH) cua vi doc   # v12 20:30: tung MUC nguyen van cua mot muc tu (bai thuoc / vi / benh) trong nguon: Thanh phan, Dang bao che, Chi dinh, Lieu dung, Gia giam, Khi vi, Chu dung, Hop dung, Ky dung, Cach che, Nhan xet...
 }
 
 # LOP MM (schema_spec v3 §4) va BRIDGE (§5): ten bang + cot tieng Anh; tep sinh ra DU CA KHI RONG de dev team thay tron luoc do.
@@ -224,7 +224,7 @@ COT = {
     "khong_co_chan_trang": "footnote_missing", "trang_source": "source_page", "trang_target": "target_page", "dich_du_kien": "intended_target",
     "sinh_canh": "generates_edge", "co_canh": "has_edge", "chu_duoc_chu": "annotated_term",
     # v12 20:30 lop duoc luan: TMHerb.huong_khi / am_duong; INTERACTS_WITH.tuong_tac / hieu_qua; SourceSection.chu_the_id / phan_muc / tieu_de_muc; TMFormula.ma_dang
-    "loi_dan": "advice", "co_doc": "toxicity_flag", "lieu_g_min": "dose_g_min", "lieu_g_max": "dose_g_max", "lieu_can_xem": "dose_review", "nhan_gan": "tags", "nhom_an_toan": "safety_class", "tac_nhan": "agent",   # v20 03/12/2026 (P24)
+    "loi_dan": "advice", "co_doc": "toxicity_flag", "lieu_g_min": "dose_g_min", "lieu_g_max": "dose_g_max", "lieu_can_xem": "dose_review", "nhan_gan": "tags", "nhom_an_toan": "safety_class", "tac_nhan": "agent",   # v20 03/12/2026 ()
     "huong_khi": "qi_direction", "am_duong": "yin_yang", "tuong_tac": "interaction", "hieu_qua": "effect", "chu_the_id": "subject_id", "phan_muc": "section", "tieu_de_muc": "section_title", "ma_dang": "form_code",
 }
 # Ma gia tri (code) giu nguyen trong du lieu; bang nay giai nghia tieng Anh -> 00_CodeLists.csv

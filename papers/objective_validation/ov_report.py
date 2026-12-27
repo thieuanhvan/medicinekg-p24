@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""P24 objective validation: fill the manuscript placeholders of protocol section 9 (+ S12) from results.json.
+"""objective validation: fill the manuscript placeholders of protocol section 9 (+ S12) from results.json.
 
   python -I -X utf8 ov_report.py <results.json> [<report.md>]
 
@@ -125,7 +125,7 @@ def threshold_lines(R: dict) -> list[str]:
 
 
 def write_report(R: dict, path: Path) -> None:
-    L = ["# Kết quả kiểm định khách quan P24 (sinh tự động bởi `ov_report.py`)", "",
+    L = ["# Kết quả kiểm định khách quan (sinh tự động bởi `ov_report.py`)", "",
          f"Lượt chạy: `{R.get('run')}`; gốc đóng băng: `{R.get('frozen')}`; thời gian chạy {R.get('seconds')} s.",
          f"Tham chiếu chính C2: {R.get('c2', {}).get('primary_note')}; sách bị cờ S7 hoặc không dùng được trọng tài: {R.get('c2', {}).get('flagged_books')}.", "",
          "| Chỗ trống | Giá trị |", "|---|---|"]

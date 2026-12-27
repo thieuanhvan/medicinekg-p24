@@ -120,8 +120,8 @@ KIEU_CANH = {
     "TAC_DONG_KINH": ("VI_THUOC", "KINH_LAC"),      # v18 30/09/2026 (L3): vi bo / ta / on / luong kinh (Hong Nghia) - tac dong len kinh, khong phai quy kinh
     "TUONG_TAC": ("VI_THUOC", "VI_THUOC"),          # v12 20:30 lop duoc luan: vi -> vi (so / o / phan / sat / giai_doc / ky / hop_dung)
     "CHU_TRI": ("VI_THUOC", ("TRIEU_CHUNG", "BENH")),   # v12 20:30: Chu dung cua duoc luan, vi -> trieu chung / benh nhu in
-    "XEP_CHUONG_SACH": ("VI_THUOC", "BENH"),   # v20 03/12/2026 (P24 R1 item 4): muc DTL -> chuong sach BENH_DTL_CH_* (truoc day CHU_TRI)
-    "XEP_NHOM_BANG": ("VI_THUOC", "BENH"),   # v20 03/12/2026 (P24 §0W.5 item 4): Do Tat Loi bang VIII, vi -> nhom bang tra in (truoc day CHU_TRI)
+    "XEP_CHUONG_SACH": ("VI_THUOC", "BENH"),   # v20 03/12/2026 (R1 item 4): muc DTL -> chuong sach BENH_DTL_CH_* (truoc day CHU_TRI)
+    "XEP_NHOM_BANG": ("VI_THUOC", "BENH"),   # v20 03/12/2026 (§0W.5 item 4): Do Tat Loi bang VIII, vi -> nhom bang tra in (truoc day CHU_TRI)
     "DIEU_TRI_BANG": ("CHUNG", "PHUONG"),
     "GOM": ("PHUONG", "VI_THUOC"),
     # Hai loai canh phuong toi phuong, them 08/09/2026.
@@ -369,7 +369,7 @@ def main() -> None:
             bat((e.get("vai_tro_ghi") or "") in ("0", "1"),
                 f"canh {i}: vai_tro_ghi la: {e.get('vai_tro_ghi')}")
         elif e["predicate"] == "CHU_TRI":
-            # 01/10/2026 (v19, P24 loi con ton bug 4): INDICATED_FOR.role = code list indication_role (schema_physical); 'phi_y_te' = cong dung phi y te (duoc ca, tru sau)
+            # 01/10/2026 (v19, loi con ton bug 4): INDICATED_FOR.role = code list indication_role (schema_physical); 'phi_y_te' = cong dung phi y te (duoc ca, tru sau)
             bat(vt in ("", "chu_tri", "kiem_tri", "don_phuong", "phi_y_te"), f"canh {i}: CHU_TRI vai_tro {vt!r}")
         else:
             bat(vt == "", f"canh {i}: canh {e['predicate']} khong duoc co vai_tro")

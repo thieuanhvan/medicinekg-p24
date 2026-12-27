@@ -1,10 +1,10 @@
-"""P24 objective validation, post-hoc check (sua_doi_6 audit): committed C1 matching rules (ov_c1 at a2ca88c) applied to Tesseract text T_C instead of B's P1, on all 425
+"""objective validation, post-hoc check (sua_doi_6 audit): committed C1 matching rules (ov_c1 at a2ca88c) applied to Tesseract text T_C instead of B's P1, on all 425
 facts; cross-tabulated with the 40-case assistant audit. Deterministic, no model. T_A inputs left empty (C1a not used)."""
 import os
 import sys, csv, json, collections
 from collections import defaultdict
 from pathlib import Path
-sys.path.insert(0, (os.environ.get("MKG_REPO", ".") + "/papers/p24_ov"))
+sys.path.insert(0, (os.environ.get("MKG_REPO", ".") + "/papers/objective_validation"))
 import ov_common as C, ov_c1
 O = Path(sys.argv[1])
 facts = C.w2_facts(); U = C.units(); pages = C.page_table(); nodes = C.nodes(); eidx = C.edge_index()

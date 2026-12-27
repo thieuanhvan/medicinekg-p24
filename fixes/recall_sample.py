@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Do recall P24 - rut 30 muc (de cuong bo sung page_check_protocol_wave2.md muc 5, dang ky 06/10/2026 truoc khi rut).
+"""Do recall - rut 30 muc (de cuong bo sung page_check_protocol_wave2.md muc 5, dang ky 06/10/2026 truoc khi rut).
 
   python recall_sample.py --frame-only   # dem khung muc theo sach (khong rut)
   python recall_sample.py                # rut 30 muc, ghi tep
@@ -11,7 +11,7 @@ Don vi = MUC (entry) theo tung sach:
   DTL  : muc vi (stt trong muc_vi.csv) - gom quy kinh, chu tri (INDICATED_FOR·muc) va don thuoc stt.k; KHONG gom Bang VIII.
 Khoang trang: NDTH/HN/HNTY = [min, max] trang cua moi su kien do thi trong muc (HNTY them trang_in cua formulas.csv);
 DTL = [trang_in, trang_in_cuoi] cua muc_vi.csv. Chi nhan muc co khoang <= 2 trang in.
-Ra: repo data/vocab/p24_recall_<YYYYMMDD_HHMM>.csv (MU: khong co su kien do thi), evisyn p24_fix/recall_key.csv + recall_kg_facts.csv."""
+Ra: repo data/vocab/p24_recall_<YYYYMMDD_HHMM>.csv (MU: khong co su kien do thi), evisyn fixes/recall_key.csv + recall_kg_facts.csv."""
 import csv, datetime, random, sys
 from collections import defaultdict
 from pathlib import Path

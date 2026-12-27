@@ -1,14 +1,14 @@
 """Rà cờ độc ĐTL v2: cắt đúng đoạn văn của từng mục (từ tên mục đến tên mục kế), bỏ cụm phủ định."""
 import os
 import csv,re,unicodedata,collections,sys
-REL=(os.environ.get("P24_DIR", "./paper24") + "/release/p24_v1_20261203/csv/")
+REL=(os.environ.get("MKG_DIR", "./article") + "/release/p24_v1_20261203/csv/")
 MV=(os.environ.get("MKG_REPO", ".") + "/data/sources/books/dtl/muc_vi.csv"); PM=(os.environ.get("MKG_REPO", ".") + "/data/sources/books/dtl/page_map.csv")
 def bare(s):
     s=unicodedata.normalize("NFD",s.lower().replace("đ","d")); s="".join(c for c in s if unicodedata.category(c)!="Mn"); return " "+" ".join(re.sub(r"[^a-z0-9]+"," ",s).split())+" "
 pm={}
 for r in csv.DictReader(open(PM,encoding="utf-8-sig")):
     if r["trang_in"].strip(): pm.setdefault(int(r["trang_in"]),int(r["trang_pdf"]))
-def txt(p): return open((os.environ.get("P24_LOCAL", "./p24_local") + "/p24_tc_out/dtl_full/pdf-%03d.txt")%pm[p],encoding="utf-8",errors="replace").read() if p in pm else ""
+def txt(p): return open((os.environ.get("MKG_LOCAL", "./local") + "/tc_out/dtl_full/pdf-%03d.txt")%pm[p],encoding="utf-8",errors="replace").read() if p in pm else ""
 M=list(csv.DictReader(open(MV,encoding="utf-8-sig")))
 H={h["node_id"]:h for h in csv.DictReader(open(REL+"TMHerb.csv",encoding="utf-8-sig"))}
 NEG=[" khong doc "," khong co doc "," khong thay doc "," khong doc lam "," khong co chat doc "]

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""P24 objective validation, C2 (protocol section 4 + Amendment 1 S2, S7, S8; Amendment 2 A5).
+"""objective validation, C2 (protocol section 4 + Amendment 1 S2, S7, S8; Amendment 2 A5).
 
   support()          fact f of the 425 is supported by a reference (B_F or B_R) when the reference has a fact in the
                      same unit with the same relation group and both ends the same concept (ov_match.Matcher.pair).

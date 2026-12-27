@@ -8,12 +8,12 @@ import ov_c3 as C3
 import ov_match
 import ov_norm as N
 import ov_report
-from conftest import P24FIX
+from conftest import FIXDIR
 
 
 @pytest.fixture(scope="module")
 def rm():
-    sys.path.insert(0, str(P24FIX))
+    sys.path.insert(0, str(FIXDIR))
     return importlib.import_module("recall_match")
 
 

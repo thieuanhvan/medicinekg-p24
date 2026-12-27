@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Kiem trang P24 dot 2 - phan tich theo de cuong bo sung page_check_protocol_wave2.md (dang ky 06/10/2026 05:31).
+"""Kiem trang dot 2 - phan tich theo de cuong bo sung page_check_protocol_wave2.md (dang ky 06/10/2026 05:31).
 
 Vao:
-  p24_fix/page_check_w2_key.csv, page_check_w2_frame.csv          (page_check_wave2_sample.py)
+  fixes/page_check_w2_key.csv, page_check_w2_frame.csv          (page_check_wave2_sample.py)
   R1 (actor:assistant): rater1_w2/out_*.csv (su kien moi + dot 1 doi noi dung) + page_check_rater1_assistant.csv (dot 1, qua row_id_w1)
   R2, R3 (nguoi): mot trong hai
      --revisions data/app/export/app_Revision_blind.csv  (CS.export_blind; MOI trang thai)  [+ --traces app_decision_trace_blind.csv]
      --db        data/app/curation.sqlite (doc thang kho duyet: bang Revision + app_decision_trace)
   --r2 / --r3  actor id cua hai nguoi (mac dinh: hai nguoi co nhieu dong nhat, xep theo id)
-Ra: --out (mac dinh p24_fix/page_check_w2_results.md) + page_check_w2_labels.csv (nhan gop moi nguoi cham).
+Ra: --out (mac dinh fixes/page_check_w2_results.md) + page_check_w2_labels.csv (nhan gop moi nguoi cham).
 Chi so (de cuong muc 4-6): uoc luong co trong so (W_h = N_h/N, = Hajek theo 1/pi) va khong trong so; n_eff theo cong thuc GOC (p^(1-p^)/V)
 va cong thuc SUA (p~(1-p~)/V, chan boi n); Cohen kappa, Gwet AC1, PABAK, bang 2x2 moi muc nhi phan, moi cap nguoi cham (R2-R3 chinh; R1-R2, R1-R3 phu),
 CI bootstrap 2.000 lan (hat 20261006); dieu kien giet."""
@@ -136,7 +136,7 @@ def main(argv=None):
         for rid, k in KEY.items(): w.writerow([rid, k["sach"], k["quan_he"], k["dot"], k["pi_h"]] + [RAT[n].get(rid, {}).get(f, "") for n in names for f in FIELDS])
     L = []; ap_ = L.append
     now = datetime.datetime.now().strftime("%d/%m/%Y %H:%M")
-    ap_(f"# Kiểm trang P24 đợt 2 — kết quả\n\nSinh bởi `page_check_wave2_analysis.py` lúc {now} (giờ máy). Đề cương: `page_check_protocol_wave2.md` (06/10/2026 05:31). "
+    ap_(f"# Kiểm trang đợt 2 — kết quả\n\nSinh bởi `page_check_wave2_analysis.py` lúc {now} (giờ máy). Đề cương: `page_check_protocol_wave2.md` (06/10/2026 05:31). "
         f"Nguồn phán quyết người: `{a.db or a.revisions or '(không có)'}`. R2 = `{r2 or '—'}`, R3 = `{r3 or '—'}`.\n")
     for n_ in names: ap_(f"- {n_}: {sum(1 for rid in KEY if RAT[n_].get(rid, {}).get('nghia_dung'))} / {len(KEY)} sự kiện có `nghia_dung`.")
     for who, s in sec.items():

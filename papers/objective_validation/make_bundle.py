@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
-"""P24 objective validation, C2: build the upload bundle for the rented GPU machine.
+"""objective validation, C2: build the upload bundle for the rented GPU machine.
 
 The bundle holds only what model B needs: the page images of S_C2 and the 12 calibration pages (copyrighted:
 never put the bundle on Drive, GitHub or a shared link), the fixed prompts, the page lists, the syllable list,
 and the scripts run_b.py and calib_eval.py. It holds NO record of A, no graph table, no R1 judgement and no
 page-record spec module (the spec comments quote book pages; the prompts and calib_eval.py carry the schema).
 
-Destination <P24_LOCAL>/p24_gpu_bundle/ is outside the Drive-synced folders (<EXCLUDED_DIR_1>, <EXCLUDED_DIR_2>).
+Destination <MKG_LOCAL>/gpu_bundle/ is outside the Drive-synced folders (<EXCLUDED_DIR_1>, <EXCLUDED_DIR_2>).
 Images keep their repository-relative paths (data/sources/books/<book>/pages/pdf-NNN.jpg), which run_b.py uses.
 
 Run:  python -I -X utf8 make_bundle.py [--force]    (--force deletes and rebuilds an existing bundle)
-Writes <P24_LOCAL>/p24_gpu_bundle/ (folder), MANIFEST.csv (path, bytes, sha256 of every file) and <P24_LOCAL>/p24_gpu_bundle.tar.
+Writes <MKG_LOCAL>/gpu_bundle/ (folder), MANIFEST.csv (path, bytes, sha256 of every file) and <MKG_LOCAL>/gpu_bundle.tar.
 """
 from __future__ import annotations
 
@@ -24,12 +24,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-INPUTS = Path("./paper24/objective_validation/c2_inputs")
-DEST = Path("./p24_local/p24_gpu_bundle")
-TAR = Path("./p24_local/p24_gpu_bundle.tar")
+INPUTS = Path("./article/objective_validation/c2_inputs")
+DEST = Path("./local/gpu_bundle")
+TAR = Path("./local/gpu_bundle.tar")
 FORBIDDEN_PARENTS = (Path("<EXCLUDED_DIR_1>"), Path("<EXCLUDED_DIR_2>"))
 
-REQUIREMENTS = """# pinned for P24 C2 (03/12/2026); install in a fresh venv on the GPU machine
+REQUIREMENTS = """# pinned for C2 (03/12/2026); install in a fresh venv on the GPU machine
 vllm==0.34.0
 json-repair==0.64.9
 pillow
@@ -79,8 +79,8 @@ def main() -> int:
         shutil.copy2(HERE / s, DEST / s)
     (DEST / "requirements_gpu.txt").write_text(REQUIREMENTS, encoding="utf-8", newline="\n")
     (DEST / "README_bundle.txt").write_text(
-        "P24 C2 upload bundle. Copyrighted page images: private use on a secure-cloud GPU only; delete the pod and its\n"
-        "volume after downloading outputs/. See gpu_runbook_c2_vi_v1_*.md in paper24/objective_validation/.\n"
+        "C2 upload bundle. Copyrighted page images: private use on a secure-cloud GPU only; delete the pod and its\n"
+        "volume after downloading outputs/. See gpu_runbook_c2_vi_v1_*.md in article/objective_validation/.\n"
         f"Images: {len(want)} ({len(lists['s_c2_pages.csv'])} S_C2 + {len(lists['calib_pages.csv'])} calibration).\n",
         encoding="utf-8", newline="\n")
 
@@ -96,7 +96,7 @@ def main() -> int:
     if TAR.exists():
         TAR.unlink()
     with tarfile.open(TAR, "w") as t:
-        t.add(DEST, arcname="p24_gpu_bundle")
+        t.add(DEST, arcname="gpu_bundle")
     total = sum(r["bytes"] for r in rows)
     imgs = sum(r["bytes"] for r in rows if r["path"].endswith(".jpg"))
     print(f"bundle {DEST}: {len(rows)} files, {total / 1e6:.1f} MB (images {imgs / 1e6:.1f} MB); tar {TAR} {TAR.stat().st_size / 1e6:.1f} MB, sha256 {sha256(TAR)}")

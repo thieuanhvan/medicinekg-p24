@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Kiem trang P24 (Technical Validation): khung mau + mau phan tang (de cuong: page_check_protocol.md, dang ky 30/09/2026 11:32).
+"""Kiem trang (Technical Validation): khung mau + mau phan tang (de cuong: page_check_protocol.md, dang ky 30/09/2026 11:32).
 Doc do thi DA SUA tu <MKG_REPO>/data/tables; ghi data/vocab/p24_page_check_sample_20260930.csv (mau)
 va page_check_frame.csv (dem khung theo tang) canh script nay. Hat 20260930, muc tieu 220, toi thieu 10 / tang."""
 import csv, random, re, sys
@@ -54,13 +54,13 @@ def main():
                     if sub.startswith("DTL_") and obj.startswith("BENH_DTL_CH"): loai["INDICATED_FOR: DTL xep vi vao chuong (cau truc)"] += 1; continue
                     rel = "INDICATED_FOR·bang8" if sub.startswith("VI_") else "INDICATED_FOR·muc"
                 else: rel = t
-                if (t, sub, obj) in pilot: loai[f"{t}: su kien mau thu P27"] += 1; continue
+                if (t, sub, obj) in pilot: loai[f"{t}: su kien mau thu pilot"] += 1; continue
                 key = f"{t}:{sub}>{obj}@{r['edition_id']}" + (f"#{r['role']}" if t in ("ENTERS_MERIDIAN", "ACTS_ON_MERIDIAN") else "")
                 nut = N.get(sub, {})
                 bits = [r.get("quantity", ""), ("vai trò " + r["role"]) if r.get("role") else "", ("điều kiện: " + r["condition"]) if r.get("condition") else "", r.get("reason", ""),
                         nut.get("tieu_de", "") if t in ("HAS_SYMPTOM", "TREATED_BY") else "", nut.get("cong_dung_td", "") if rel == "INDICATED_FOR·muc" else ""]
                 snip = " · ".join(b for b in bits if b)
-            if (t, sub, obj) in pilot: loai[f"{t}: su kien mau thu P27"] += 1; continue
+            if (t, sub, obj) in pilot: loai[f"{t}: su kien mau thu pilot"] += 1; continue
             khung[(s, rel)].append({"fact_key": key, "sach": s, "sach_ten": SACH_TEN[s], "quan_he": rel, "quyen": r["book"], "trang": r["page"],
                                     "muc": f"{r['chapter']} · mục {r['entry_no']}" + (f" · gạch {r['order_no']}" if r.get("order_no") else ""),
                                     "chu_the_id": sub, "chu_the": ten(sub), "doi_tuong_id": obj, "doi_tuong": ten(obj) if obj in N else obj,

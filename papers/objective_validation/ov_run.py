@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""P24 objective validation, step 6 of protocol section 8: run C1, C2, C3 on the outputs of model B and write the
+"""objective validation, step 6 of protocol section 8: run C1, C2, C3 on the outputs of model B and write the
 results (labels and numbers only, no book text) plus the filled report.
 
   python -I -X utf8 ov_run.py --run <outputs/main_<model>> [--calib-run <outputs/calib_<model>>]
                               [--fallback-run <P1 of the second candidate>] [--out <dir>] [--no-br]
 
-Inputs other than the run directories: the frozen root (ov_common.FROZEN), c2_inputs/, p24_fix/, T_C.
+Inputs other than the run directories: the frozen root (ov_common.FROZEN), c2_inputs/, fixes/, T_C.
 Outputs (default OV/results_<YYYYMMDD_HHMM>/): c1_facts.csv, c2_facts.csv, c3_entries.csv, results.json,
 report_ov.md (ov_report.py).
 
@@ -61,7 +61,7 @@ def main(argv=None) -> int:
     ap.add_argument("--calib-run", default="")
     ap.add_argument("--fallback-run", default="")
     ap.add_argument("--out", default="")
-    ap.add_argument("--br-work", default="./p24_local/br_work")
+    ap.add_argument("--br-work", default="./local/br_work")
     ap.add_argument("--no-br", action="store_true")
     ap.add_argument("--s7-only", action="store_true", help="only the S7 arbiter calibration and the T_C/P1 CER on the 12 "
                     "calibration pages (reads --calib-run, never the main run); writes s7.json and stops")
@@ -85,7 +85,7 @@ def main(argv=None) -> int:
     for r in C.table("COMPOSED_OF"):
         if r.get("record_status") == "active":
             composed[r["source_id"]].add(nodes.get(r["target_id"], {}).get("node_name", r["target_id"]))
-    frame = {(r["sach"], r["quan_he"]): (int(r["N_h"]), int(r["n_h"])) for r in C.read_csv(C.P24FIX / "page_check_w2_frame.csv")}
+    frame = {(r["sach"], r["quan_he"]): (int(r["N_h"]), int(r["n_h"])) for r in C.read_csv(C.FIXDIR / "page_check_w2_frame.csv")}
     if a.s7_only:
         crun = C.BRun(Path(a.calib_run or a.run))
         calib = C.read_csv(C.C2IN / "calib_pages.csv")
@@ -323,7 +323,7 @@ def main(argv=None) -> int:
                       "outcome": ("khong_ap" if not (dp == dp and dp < 0.7) else
                                   "B_doc_kem_hon" if (dec and res_counts["A"] / dec >= 0.7) else "khong_tai_lap")}
     # R1 pairs (R-3)
-    lab = {r["row_id"]: r for r in C.read_csv(C.P24FIX / "page_check_w2_labels.csv")}
+    lab = {r["row_id"]: r for r in C.read_csv(C.FIXDIR / "page_check_w2_labels.csv")}
     r1 = {rid: int(lab[rid]["R1_nghia_dung"] == "yes") for rid in lab}
     bfa = {r["row_id"]: int(r["bf_after"]) for r in rows2}
     c1b = {r["row_id"]: int(r["c1b_entry"] == ov_c1.MATCH) for r in c1 if r["c1b_entry"] != ov_c1.UNCHECKABLE}
@@ -343,7 +343,7 @@ def main(argv=None) -> int:
     # ---------------- C3
     print(f"[{time.time() - t0:7.1f} s] C3", flush=True)
     RF = C.recall_facts()
-    rkey = {r["row_id"]: r for r in C.read_csv(C.P24FIX / "recall_key.csv")}
+    rkey = {r["row_id"]: r for r in C.read_csv(C.FIXDIR / "recall_key.csv")}
     per, per_br, lex, prec = {}, {}, {}, Counter()
     herb_names = defaultdict(set)
     for r in C.read_csv(C.FROZEN / "data/vocab/herb_variants.csv"):

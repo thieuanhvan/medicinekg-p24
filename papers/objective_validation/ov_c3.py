@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""P24 objective validation, C3 (protocol section 5 + Amendment 1 S9, S10): deterministic recall.
+"""objective validation, C3 (protocol section 5 + Amendment 1 S9, S10): deterministic recall.
 
 Per entry: reference R = B_F (pass P3) minus fabricated facts; matching to the graph's facts of the entry with the
-registered one-to-one greedy rule (p24_fix/recall_match.khop_muc, called unchanged); near pairs (same relation,
+registered one-to-one greedy rule (fixes/recall_match.khop_muc, called unchanged); near pairs (same relation,
 object Jaccard >= 0.3) adjudicated with T_C (section 4.6 rule).
 
 DECISIONS:

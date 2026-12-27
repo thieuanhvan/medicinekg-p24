@@ -3,8 +3,8 @@ __pycache__/
 .venv/
 .pytest_cache/
 # inputs that must never be committed: page images, OCR text, page records, model transcriptions
-p24_local/
-paper24/
+local/
+article/
 outputs/
 data/
 *.jsonl

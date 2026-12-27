@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""P24 objective validation, C2: write the fixed prompt files for model B (passes P1, P2, P3).
+"""objective validation, C2: write the fixed prompt files for model B (passes P1, P2, P3).
 
 Protocol section 4.4. The prompts are drafted from the page-record specifications (ndth_page_record.py,
 hn_page_record.py, hnty_page_record.py and their kiem_mot checks) and from the recall instructions given to
-human transcribers on 06/10/2026 (p24_fix/huong_dan_nguoi_cham_p24_vi_v1_20261006_0542.md, "Viec 1").
+human transcribers on 06/10/2026 (fixes/huong_dan_nguoi_cham_p24_vi_v1_20261006_0542.md, "Viec 1").
 
 Rules applied:
   * Model B never sees A's records, the graph or any value drawn from them. Example values in the prompts are

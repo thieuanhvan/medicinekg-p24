@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""30/09/2026 (P24 fix L1): bang anh xa fact_id cu -> moi cho moi canh doi `page` (dang fact_id cua pilot p27: TABLE:src>tgt@edition:page).
+"""30/09/2026 (fix L1): bang anh xa fact_id cu -> moi cho moi canh doi `page` (dang fact_id cua pilot: TABLE:src>tgt@edition:page).
 Khoa canh trong repo (source, predicate, target) KHONG doi; chi chuoi fact_id (nhung trang) doi. Ghi data/vocab/fact_id_map_20260930.csv (KHONG de o data/tables: export_tables xoa ca thu muc, check_spec_files / check_tables / check_physical bao tep la)
 (+ ban sao canh script nay) va liet ke hang doi / mau trong repo con tro toi fact_id cu hoac id da mat (L2/L4/L5)."""
 import csv, sys, re, collections
