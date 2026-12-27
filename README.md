@@ -1,6 +1,6 @@
 # medicinekg-p24
 
-Code for the article *A machine-constructed knowledge graph of four Vietnamese medical books with entry and page citations* (Van Thieu, 2027, submitted). The data (book layer, page coordinates, validation files) are deposited separately on Zenodo: https://doi.org/10.5281/zenodo.25675451.
+Code for the article *A machine-constructed knowledge graph of four Vietnamese medical books with entry and page citations* (Van Thieu, 2027, submitted). The data (book layer, page coordinates, validation files) are deposited separately on Zenodo: https://doi.org/10.5281/zenodo.25675450.
 
 This repository holds the deterministic part of the pipeline and the validation analyses. It does **not** hold any text or image of the books: page images, OCR text, the page records written by the transcribing model and the transcriptions written by the second model (model B) are copies of copyrighted pages and are not distributed.
 

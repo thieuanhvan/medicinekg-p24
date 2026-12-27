@@ -7,10 +7,10 @@ authors:
     orcid: "https://orcid.org/0009-0003-9637-0195"
     affiliation: "University of Information Technology, Vietnam National University, Ho Chi Minh City, Vietnam"
 license: MIT
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-27"
 repository-code: "https://github.com/thieuanhvan/medicinekg-p24"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25675451"
+    value: "10.5281/zenodo.25675450"
     description: "Data deposit (book layer, validation files) on Zenodo"
