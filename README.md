@@ -1,6 +1,6 @@
 # medicinekg-p24
 
-Code for the article *A machine-transcribed knowledge graph of four Vietnamese medical books with entry and page citations* (Van Thieu, 2027, submitted). The data (book layer, page coordinates, validation files) are deposited separately on OSF: <OSF_DOI>.
+Code for the article *A machine-constructed knowledge graph of four Vietnamese medical books with entry and page citations* (Van Thieu, 2027, submitted). The data (book layer, page coordinates, validation files) are deposited separately on Zenodo: https://doi.org/10.5281/zenodo.25675451.
 
 This repository holds the deterministic part of the pipeline and the validation analyses. It does **not** hold any text or image of the books: page images, OCR text, the page records written by the transcribing model and the transcriptions written by the second model (model B) are copies of copyrighted pages and are not distributed.
 
@@ -40,7 +40,7 @@ The tests use synthetic cases only and need no data.
 
 ## Re-running the analyses
 
-The loader needs the page records, and the validation needs the page images, the OCR text and model B's outputs; none of these can be distributed. The released tables on OSF are the output of `load_graph.py` and `package_dataset.py` at tag `p24-freeze-20261203`; the per-fact results of the validation (match class, support, error type) are released there as well, so every number in the article can be checked against them without the book text.
+The loader needs the page records, and the validation needs the page images, the OCR text and model B's outputs; none of these can be distributed. The released tables on Zenodo are the output of `load_graph.py` and `package_dataset.py` at tag `p24-freeze-20261203`; the per-fact results of the validation (match class, support, error type) are released there as well, so every number in the article can be checked against them without the book text.
 
 Model B: Qwen/Qwen2.5-VL-72B-Instruct, revision 89c86200743eec961a297729e7990e8f2ddbc4c5, vLLM 0.34.0, greedy decoding, `max_new_tokens` 8192 (16384 for the fact lists of HN entries) (`papers/p24_ov/run_b.py`).
 
@@ -51,3 +51,7 @@ Code: MIT (`LICENSE`). The data deposit has its own licences (CC BY-NC 4.0 for t
 ## Citation
 
 See `CITATION.cff`.
+
+## Commit hashes cited in the article
+
+The article cites commits `0402f2a`, `7935353`, `337119f`, `3c93f17`, `a2ca88c` and the tag `p24-freeze-20261203`. These belong to the author's private development repository, which also holds files that cannot be published (book text, page images, model outputs). This public repository is a snapshot of the release code taken on 27 December 2026, after commit `a2ca88c`; the validation scripts in `papers/p24_ov/` are those that produced the results reported in the article.
