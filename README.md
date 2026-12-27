@@ -58,7 +58,7 @@ The article cites commits `0402f2a`, `7935353`, `337119f`, `3c93f17`, `a2ca88c` 
 
 ## Data release text cap
 
-`release/make_release_v2_clean.py` produces version 2.0 of the Zenodo data deposit: it caps every book-derived label or attribute at 12 words and writes `CleaningLog.csv` (row ids and word counts, no old values). Versions 1 and 1.1 of the deposit contained long strings copied from the books and are restricted.
+`release/make_release_v2_clean.py` produces version 2.0 of the Zenodo data deposit: it caps every book-derived label or attribute at 12 words and writes `CleaningLog.csv` (row ids and word counts, no old values). Versions 1 and 1.1 of the deposit contained long strings copied from the books and are restricted. `release/make_release_v2_1_opaque_ids.py` produces version 2.1: it replaces every identifier of nine or more tokens, some of which had been generated from the book wording, by an opaque code `<prefix>_X000123` in every table, log and validation file; the mapping is kept private. Version 2.0 is restricted.
 
 ## Transcription prompts
 
