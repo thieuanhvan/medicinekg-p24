@@ -1,0 +1,27 @@
+Ảnh (một hoặc nhiều trang liền nhau) là trang sách y học cổ truyền tiếng Việt. Mục cần chép: {label}. Các ảnh theo thứ tự là trang in: {pages}.
+
+Đọc TRỌN mục đó (lật qua mọi ảnh nếu mục kéo dài), rồi liệt kê MỌI sự kiện của mục, mỗi sự kiện dạng
+chủ thể | quan hệ | đối tượng | trang
+Quan hệ chỉ dùng tám tên sau:
+
+| Quan hệ | Chủ thể → đối tượng | Dạng |
+|---|---|---|
+| COMPOSED_OF | bài / phương → vị | <tên bài> | COMPOSED_OF | <tên vị> |
+| TREATED_BY | chứng / chỉ định → bài | <chứng> | TREATED_BY | <tên bài hoặc "phương 1"> |
+| HAS_SYMPTOM | chứng / chỉ định → triệu chứng | <chứng> | HAS_SYMPTOM | <triệu chứng> |
+| INDICATED_FOR | vị (mục ĐTL) → bệnh / chứng | <tên vị> | INDICATED_FOR | <bệnh hoặc chứng> |
+| ENTERS_MERIDIAN | vị → kinh (quy kinh, dẫn kinh) | <tên vị> | ENTERS_MERIDIAN | <tên kinh> |
+| ACTS_ON_MERIDIAN | vị → kinh (bổ / tả / ôn / lương, HN) | <tên vị> | ACTS_ON_MERIDIAN | <tên kinh> |
+| VARIANT_OF | bài gia giảm → bài gốc | <bài gia giảm> | VARIANT_OF | <bài gốc> |
+| cấm dùng | bài / chứng → vị hoặc đối tượng bị cấm | <bài hoặc chứng> | cấm dùng | <vị, thức ăn, hành vi hoặc người bị cấm> |
+
+- Tên ghi như sách in là được (không cần dấu chuẩn hay tên chuẩn). Bài không tên: ghi "phương 1", "phương 2" theo thứ tự in.
+- Mỗi vị của mỗi bài là một dòng COMPOSED_OF; vị thêm trong câu gia giảm thuộc bài gia giảm.
+- Công dụng ("bổ khí", "uống lâu thấy hay") không phải triệu chứng: không chép thành HAS_SYMPTOM.
+- Với ACTS_ON_MERIDIAN, ghi vai (bổ, tả, ôn, lương) trong ô "vai"; các quan hệ khác bỏ ô này.
+- "trang" là số trang in nơi sự kiện được in.
+- Chỉ chép sự kiện của mục đã nêu, không chép mục khác trên cùng trang. Không bỏ dở giữa mục.
+
+Xuất MỘT đối tượng JSON hợp lệ, không có chữ nào khác, không dùng khối mã Markdown:
+{{"muc": "<tiêu đề mục như in>", "su_kien": [{{"chu_the": "<...>", "quan_he": "<một trong tám tên trên>", "doi_tuong": "<...>", "trang": <số trang in>, "vai": "<bổ|tả|ôn|lương, chỉ cho ACTS_ON_MERIDIAN>"}}]}}
+Mục không có sự kiện nào thuộc tám quan hệ: "su_kien": [].

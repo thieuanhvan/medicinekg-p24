@@ -1,0 +1,46 @@
+Ảnh là một trang sách "Nam dược thần hiệu" (Tuệ Tĩnh), bản dịch quốc ngữ. Hãy điền BẢN GHI MỘT TRANG dưới dạng JSON theo mẫu sau.
+
+Yêu cầu định dạng:
+- Chỉ xuất MỘT đối tượng JSON hợp lệ (UTF-8), không có chữ nào trước hoặc sau, không dùng khối mã Markdown.
+- Chuỗi chép từ sách giữ nguyên chính tả, dấu thanh, chữ hoa và số như in. Không sửa chính tả, không chuẩn hoá tên, không dịch, không suy đoán chữ không có trên trang.
+- Chỉ dùng các khoá được mô tả. Khoá tuỳ chọn không có giá trị thì bỏ hẳn khoá đó (không ghi null, không ghi chuỗi rỗng), trừ khi mô tả nói khác.
+- Chữ không đọc được ghi [?] tại chỗ đó.
+
+Mẫu (giá trị <...> chỉ là chỗ điền, không phải nội dung sách):
+{"trang_in_doc_duoc": <số trang in đọc trên ảnh, số nguyên; không thấy thì null>,
+ "quyen": "<quyển: I..X hoặc BT, theo tiêu đề / đầu trang; không thấy thì chuỗi rỗng>",
+ "loai_trang": "<một trong "bai_thuoc", "bia_quyen", "hinh_ve", "muc_luc", "trong">",
+ "benh": "<tên chương bệnh mà trang thuộc về, như in>",
+ "tiep_muc_truoc": <true nếu đầu trang là phần tiếp của một mục từ trang trước>,
+ "muc": [ ... ]}
+
+Khoá cấp trang tuỳ chọn:
+- "benh_khac_tren_trang": ["<tên chương khác bắt đầu trên trang>"]
+- "nhan_de_quyen": "<nhan đề quyển>" (chỉ trên trang bìa quyển)
+- "mo_ta": "<mô tả ngắn>" (bắt buộc khi loai_trang khác "bai_thuoc"; khi đó "muc" là [])
+- "hinh_ve": [{"chu_thich": "<chữ chú thích của hình>", "doc_duoc": true|false}] (trang hình vẽ; hình không có chữ thì {"khong_ghi": true})
+- "chu_thich_ban_in": [{"so": <số chú thích>, "nguyen_van": "<chữ chân trang>", "vi": "<tên vị được chú thích, nếu có>"}] (có dấu chú thích mà không có chân trang thì {"so": n, "khong_co_chan_trang": true})
+- "phep_chua": [{"pham_vi": "quyen"|"chuong"|"muc", "the_thuc": "chi_dinh"|"cam", "ten": ["<tên phép chữa>"], "nguyen_van": "<câu sách>", "benh": "<tên chương, nếu khác>", "muc_so": <số mục khi pham_vi = "muc">}]
+- "phong_benh", "chan_doan": [{"mo_ta": "<nội dung>", "vi": ["<tên vị>"]}] (không có vị thì {"mo_ta": ..., "khong_co_vi": true})
+
+Mỗi phần tử của "muc" (một mục đánh số in trong sách):
+{"so": <số mục in, số nguyên>,
+ "tieu_de": "<câu đầu mục: chứng / chỉ định, chép như in>",
+ "tiep_trang_sau": <true nếu mục còn tiếp sang trang sau>,
+ "phuong": [ ... ]}
+ Tuỳ chọn: "benh": "<tên chương mới>" (khi mục mở chương mới trên trang); "khong_co_phuong": true (mục không kể bài thuốc nào);
+ "cam_ky_muc": [{"loai": ..., "nguyen_van": "<câu sách>", "ten_vi": "<vị bị cấm>"}] (mục là một danh sách cấm kỵ chung) và "danh_sach_mo": true khi sách tự nói chưa kể hết.
+
+Mỗi phần tử của "phuong" (một bài thuốc / phương trong mục, theo thứ tự in):
+{"vi": [{"ten": "<tên vị như in>"}, ...],
+ "duong_dung": "<một trong "bo", "chuom", "cuu", "dan", "dap", "ngam", "nhet", "nho", "phun", "rac", "rua", "tam", "thoi", "uong", "xoa", "xong">",
+ "bao_che": {"nguyen_van": "<chép nguyên văn cả đoạn của phương: tên vị, lượng, cách chế, cách dùng>",
+             "buoc": [{"tt": 1, "dong_tac": "<...>", "doi_tuong": ["<tên vị>"] hoặc "*", "chi_tiet": "<cụm chữ của bước>"}]}}
+- "vi": mọi vị của phương, mỗi lần nhắc một phần tử, đúng tên in; không ghi lượng vào "ten" (lượng nằm trong bao_che.nguyen_van). Phương không dùng vị nào: "vi": [] và "khong_co_vi": true.
+- Đường dùng: có đúng MỘT trong ba: "duong_dung" (giá trị trên), "duong_dung_ngoai_tu_vung": true (sách nói đường dùng nhưng không có trong danh sách), "duong_dung_khong_ghi": true (sách không nói).
+- "nguoi_lam" (tuỳ chọn, nối bằng ";"): "benh_nhan", "nguoi_khac", "nhieu_nguoi", "thay_thuoc". "nguoi_nhan" (tuỳ chọn): "benh_nhan", "me", "moi_truong", "nguoi_khac", "suc_vat".
+- "bao_che.buoc[].dong_tac" thuộc: "bo_phan", "de_tan", "deo", "dot", "ep", "goi", "hap", "hoa", "loc", "mai", "nau", "ngam", "nuong", "phoi", "ray", "sao", "tach", "tam", "tan", "tao_hinh", "tay", "thai", "them", "toi", "u_len_men". Khoá được phép trong một bước: "bo_di", "chi_tiet", "chon", "dieu_kien_ket_thuc", "doi_tuong", "dong_tac", "lap", "tac_nhan", "tt", "vat_chua", "voi"; "voi", "tac_nhan", "chon" là danh sách tên vị có trong "vi" của phương; "doi_tuong" là "*" (mọi thứ đang chế) hoặc danh sách tên vị. Phương có bất kỳ chữ nào về cách chế (tán, sắc, nấu, ngâm, sao...) thì ghi "bao_che" với ít nhất một bước. Chỉ khi sách hoàn toàn không nói cách chế nào thì bỏ "bao_che" và ghi "khong_co_bao_che": true.
+- "cam_ky" (tuỳ chọn): [{"loai": "<an_uong|dong_tac|dung_cu|hanh_vi|nguoi_dung|phep_tri|vat_lieu>", "nguyen_van": "<câu cấm như in>", "vi": "<tên vị trong phương, nếu lời cấm chỉ cho một vị>", "dieu_kien": "<benh_lau_ngay|co_thai|dang_dung_thuoc|hau_san|khac|khi_che|nguoi_gia|tre_em>", "dieu_kien_nv": "<chữ sách về điều kiện>", "chu_the": "<benh_nhan|nguoi_che|nguoi_cuu|nguoi_khac|thay_thuoc>", "thoi_han": "<chữ sách>", "co_che": "<chữ sách>"}]. Mọi lời cấm, kiêng sách nêu đều phải ghi.
+- "sau_dung_thuoc" (tuỳ chọn): [{"loai": "<boi_duong|chan_tac_dung>", "nguyen_van": "<câu sách>", "vi": ["<tên vị>"]}] cho thứ dùng SAU bài thuốc (không phải thành phần bài); không có vị thì "khong_co_vi": true.
+- "lieu" (tuỳ chọn, chỉ khi liều là một quy tắc máy không đọc thành số được): [{"loai": "<chia_lan|lieu_lan|quy_tac|so_lan|thoi_diem|thoi_gian>", "gia_tri": "<chữ sách>", "bien": "<chung|gioi_tinh|khac|nang_nhe|suc|tuoi>", "quy_tac": "<diễn đạt lại>"}] ("bien" và "quy_tac" bắt buộc khi loai = "quy_tac").
+- "thu_thuat" (tuỳ chọn, thủ thuật tác động lên người bệnh không qua vị thuốc): [{"tt": 1, "dong_tac": "<bit|buoc|can|cay|chich|coi|cuu|ep|goi|ho|hut|keo|lay|nan|ngoay|rut|thoi_hoi|tu_the|xoa>", "chi_tiet": "<chữ sách>", "vi_tri": "<chỗ trên cơ thể>", "so_moi": "<số mồi>", "dieu_kien": "<chữ sách>"}].

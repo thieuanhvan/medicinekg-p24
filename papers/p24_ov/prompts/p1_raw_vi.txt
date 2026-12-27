@@ -1,0 +1,9 @@
+Ảnh là một trang sách tiếng Việt in (sách y học cổ truyền). Hãy chép lại TOÀN BỘ chữ trên trang.
+
+Quy tắc:
+- Theo thứ tự đọc: đầu trang (tiêu đề chạy, số trang), thân trang từ trên xuống; trang hai cột thì hết cột trái rồi mới tới cột phải; bảng thì chép theo hàng, các ô ngăn bằng " | "; cuối cùng là chú thích chân trang.
+- Giữ nguyên chính tả, dấu thanh, chữ hoa, chữ số, dấu câu và số chú thích như in. Không sửa chính tả, không chuẩn hoá, không dịch, không tóm tắt, không thêm lời giải thích.
+- Mỗi dòng in là một dòng. Chữ bị ngắt bằng gạch nối cuối dòng thì giữ như in.
+- Chữ Hán, chữ Nôm: chép nếu đọc được; không chép được thì ghi [chữ Hán].
+- Chữ không đọc được ghi [?]. Hình vẽ ghi [hình] và chép chữ chú thích của hình.
+- Chỉ xuất văn bản thuần, không Markdown, không JSON.

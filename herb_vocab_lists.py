@@ -1,0 +1,9 @@
+"""Danh sach dong cua bo tach ten vi thuoc (21/09/2026): mot nguon cho vocab_herbs.py (tach ten) va schema_physical.py (danh sach ma herb_part / herb_form /
+herb_state). Truoc 21/09 nam trong vocab_herbs.py; tach ra de schema_physical khong phai import vocab_herbs (keo theo load_graph)."""
+DANG = ["nước cốt", "nước", "rượu", "giấm", "dầu", "bột", "cao", "tro", "than", "mật", "nhựa", "mủ", "cháo", "keo", "hồ", "sữa", "muối", "nước sắc"]
+BO_PHAN = ["lá", "vỏ rễ", "vỏ", "rễ", "hạt", "hột", "củ", "quả", "trái", "hoa", "cành", "dây", "nhân", "thịt", "móng", "máu", "tiết", "gan", "mật", "mầm",
+           "đọt", "ngọn", "búp", "cứt", "phân", "lông", "xương", "sừng", "da", "mỡ", "ruột", "tim", "óc", "đuôi", "đầu", "chân", "răng", "mai", "yếm",
+           "vảy", "xác", "mắt", "lưỡi", "tuỷ", "tủy", "trứng", "tổ", "cuống", "thân", "gốc", "bẹ", "râu", "tai", "mào", "lòng đỏ", "lòng trắng", "nước tiểu", "nước đái", "sỏi", "tinh", "cám", "bã", "gai", "múi", "tép", "màng", "vỏ ngoài", "ruột trắng", "vỏ trong",
+           "thân rễ", "rễ củ", "vỏ thân", "vỏ quả", "toàn cây", "cả cây", "cây", "nhựa mủ", "tinh dầu", "hạt và lá", "lá và cành", "cành và lá", "vỏ cây", "gỗ", "lõi", "hạch", "dịch", "nọc", "xương sống", "sừng non", "gạc", "toàn bộ phận trên mặt đất", "phần trên mặt đất", "bông", "nhựa", "meo", "măng", "nụ", "tóc", "gương", "núm", "ngó", "nhị", "gạch", "ngà", "mu", "vuốt", "nhau", "bầu dục", "sáp", "ngoe", "càng", "thận", "nhớt", "âm hành", "mật cá", "bong bóng", "vây", "con"]   # 21/09: them cac bo phan in trong Do Tat Loi / web (chi dung de MA doan mo ta, bo tach ten van dung phan dau)
+TRANG_THAI_LIST = ["tươi", "khô", "sống", "chín", "già", "non", "mới", "cũ", "lâu năm", "mới múc", "nóng", "lạnh", "ấm", "nguội", "sôi", "ngon", "tốt", "to", "nhỏ", "bé", "lớn", "đực", "cái", "trống", "mái", "khô héo", "héo", "cả vỏ", "cả cuống", "cả cành", "cả lá", "cả rễ", "cả hạt"]
+TRANG_THAI = "(" + "|".join(TRANG_THAI_LIST) + ")"

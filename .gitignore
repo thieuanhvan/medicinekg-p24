@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# inputs that must never be committed: page images, OCR text, page records, model transcriptions
+p24_local/
+paper24/
+outputs/
+data/
+*.jsonl
+*.tar
+.env

@@ -1,0 +1,32 @@
+Ảnh là một trang sách "Hồng Nghĩa giác tư y thư" (Tuệ Tĩnh), bản dịch quốc ngữ. Hãy điền BẢN GHI MỘT TRANG dưới dạng JSON theo mẫu sau.
+
+Yêu cầu định dạng:
+- Chỉ xuất MỘT đối tượng JSON hợp lệ (UTF-8), không có chữ nào trước hoặc sau, không dùng khối mã Markdown.
+- Chuỗi chép từ sách giữ nguyên chính tả, dấu thanh, chữ hoa và số như in. Không sửa chính tả, không chuẩn hoá tên, không dịch, không suy đoán chữ không có trên trang.
+- Chỉ dùng các khoá được mô tả. Khoá tuỳ chọn không có giá trị thì bỏ hẳn khoá đó (không ghi null, không ghi chuỗi rỗng), trừ khi mô tả nói khác.
+- Chữ không đọc được ghi [?] tại chỗ đó.
+
+Khung chung (giá trị <...> chỉ là chỗ điền):
+{"phan": "<một trong "duoc_tinh_phu", "duoc_vat", "loi_ket", "muc_luc", "nam_duoc_quoc_ngu_phu", "phuong", "tua", "y_luan">",
+ "trang_in_doc_duoc": <số trang in đọc trên ảnh, số nguyên; không thấy thì null>,
+ "tiep_doan_truoc": <true nếu đầu trang là phần tiếp của một đoạn từ trang trước>,
+ "doan": [ ... ],
+ "chu_thich_bien_tap": [{"so": <số chú thích>, "nguyen_van": "<chữ chú thích chân trang>"}]}
+Tuỳ chọn cấp trang: "muc": "<tên phần lớn đang đọc, như in>" (phần y lý); "nhom": "<tên nhóm phương như in>" (phần phương).
+
+Mỗi đoạn trong "doan" có "so" (số hoặc ký hiệu in của đoạn), "tiep_trang_sau" (true nếu đoạn còn tiếp sang trang sau), và theo "phan":
+1. phan = "nam_duoc_quoc_ngu_phu" (phú Nôm về tên vị): {"so", "tieu_de", "tiep_trang_sau", "cau": [{"nguyen_van": "<câu phú>", "cap": [{"han_viet": "<tên Hán Việt>", "nom": "<tên Nôm>", "bo_phan": "<bộ phận dùng>", "cong_dung": "<công dụng nêu trong câu>", "chu_thich": "<số chú thích gắn vào, nếu có>"}]}]}
+2. phan = "duoc_tinh_phu" (phú dược tính): {"so", "tieu_de", "tiep_trang_sau", "cau": [{"nguyen_van": "<câu phú>", "tac_dung": [{"vi": "<tên vị>", "cong_dung": "<công dụng>", "luu_y": "<kiêng, liều, so sánh>"}]}]}
+3. phan = "y_luan" (lý luận): {"so", "tieu_de", "tiep_trang_sau", "menh_de": [{"ten": "<tên mệnh đề ngắn>", "nguyen_van": "<câu sách>", "loai": "<am_duong|ngu_hanh|tang_phu|kinh_lac|tam_tieu|khieu|mach|chan_doan|benh_co|tri_phap|thai_san|khai_thuyet|khac>", "thuc_the": ["<thực thể nêu trong câu>"]}]}
+   Trang về tạng phủ và kinh lạc có thêm hai khoá cấp trang:
+   "tang": [{"ten": "<tạng / phủ>", "mo_ta": "<mô tả hình trạng>", "thuoc_tinh": ["<thuộc tính>"]}]
+   "kinh": [{"so": <số thứ tự kinh>, "ten": "<tên kinh như in>", "tang_phu": "<tạng / phủ của kinh>", "duong_di": ["<chặng đường đi>"], "thi_dong": "<chữ sách>", "so_sinh": "<chữ sách>", "kieng": "<chữ sách>", "tiep_trang_sau": <bool>,
+             "thuoc": {"bo": ["<vị bổ kinh này>"], "ta": ["<vị tả>"], "on": ["<vị ôn>"], "luong": ["<vị lương>"], "dan_kinh": ["<vị dẫn kinh>"]}}]
+   Trong "thuoc", ghi tên vị như in; vị có ghi "(đi lên)" hoặc "(đi xuống)" thì giữ cụm đó sau tên.
+4. phan = "phuong" (phương thuốc): {"so": "<số in của phương, như I, VI, 12>", "ten": "<tên phương>", "chi_dinh": "<chỉ định như in>",
+     "cong_thuc": [{"vi": "<tên vị>", "luong": "<lượng như in>", "ghi": "<cách chế ghi kèm vị>"}],
+     "cach_dung": "<cách dùng>", "gia_giam": [{"dieu_kien": "<điều kiện>", "them": ["<vị thêm, kèm lượng nếu in>"], "bot": ["<vị bớt>"], "hop": ["<phương hợp vào>"], "ghi": "<chữ sách khác>"}],
+     "hoi_dap": "<phần hỏi đáp, nếu có>", "tiep_trang_sau": <bool>}
+   Tuỳ chọn: "ghi_ten" (chữ ghi kèm tên), "goc" (phương gốc khi đây là phương biến thể), "kinh" (kinh nêu trong mục), "phu": ["<câu phú kèm phương>"].
+   Mỗi câu gia giảm là một phần tử; một câu nêu nhiều điều kiện thì tách thành nhiều phần tử.
+5. phan = "tua", "loi_ket", "muc_luc", "duoc_vat": {"so", "tieu_de", "tiep_trang_sau", "cau": [{"nguyen_van": "<câu sách>"}]}

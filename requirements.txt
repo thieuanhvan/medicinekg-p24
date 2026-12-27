@@ -1,0 +1,10 @@
+# loader, exporters and checks
+openpyxl>=3.1
+rapidfuzz>=3.0
+# objective-validation analysis (papers/p24_ov) and tests
+json-repair>=0.30
+pytest>=8.0
+# only for re-running model B on a GPU machine (papers/p24_ov/run_b.py, calib_eval.py)
+# vllm==0.34.0
+# transformers
+# pillow

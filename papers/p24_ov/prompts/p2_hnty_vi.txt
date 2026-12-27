@@ -1,0 +1,30 @@
+Ảnh là một trang sách "Hoạt nhân toát yếu" (Hoàng Đôn Hoà), bản dịch quốc ngữ năm 1980. Hãy điền BẢN GHI MỘT TRANG dưới dạng JSON theo mẫu sau.
+
+Yêu cầu định dạng:
+- Chỉ xuất MỘT đối tượng JSON hợp lệ (UTF-8), không có chữ nào trước hoặc sau, không dùng khối mã Markdown.
+- Chuỗi chép từ sách giữ nguyên chính tả, dấu thanh, chữ hoa và số như in. Không sửa chính tả, không chuẩn hoá tên, không dịch, không suy đoán chữ không có trên trang.
+- Chỉ dùng các khoá được mô tả. Khoá tuỳ chọn không có giá trị thì bỏ hẳn khoá đó (không ghi null, không ghi chuỗi rỗng), trừ khi mô tả nói khác.
+- Chữ không đọc được ghi [?] tại chỗ đó.
+
+Khung phần I (phương thuốc; giá trị <...> chỉ là chỗ điền):
+{"trang_in_doc_duoc": <số trang in đọc trên ảnh, số nguyên; không thấy thì null>,
+ "khoa": "<một trong "ngoai_khoa", "nhi_khoa", "noi_khoa", "phu_khoa", "thu_y", "thuong_khoa">",
+ "benh": "<tên bệnh / chương đang đọc, như in>",
+ "tiep_muc_truoc": <true nếu đầu trang là phần tiếp của một phương từ trang trước>,
+ "phuong": [ ... ],
+ "chu_thich_bien_tap": [{"so": <số chú thích>, "tom_y": "<tóm ý chú thích chân trang của người dịch, một câu ngắn>"}]}
+
+Mỗi phương:
+{"benh": "<bệnh của phương>", "so": <số bài in, số nguyên>, "ten": "<tên phương như in>", "chi_dinh": "<chỉ định như in>", "tiep_trang_sau": <bool>,
+ "vi": [{"ten": "<tên vị như in>", "luong": "<lượng như in>", "ghi": "<cách chế ghi kèm>", "bo_phan": "<bộ phận dùng>", "ten_khac": "<tên khác in kèm>", "vai_tro": "<quan|than|ta|su, chỉ khi sách ghi>", "chu_thich": <số chú thích gắn vào>}],
+ "bao_che": "<cách bào chế như in>", "dang": "<dạng thuốc: hoàn, tán, thang...>", "cach_dung": "<cách dùng>",
+ "duong_dung": [<một hay nhiều trong "an", "boi", "boi_huyet", "bop", "chuom", "cuu", "dan", "dap", "diem_mat", "ngam", "nho_mat", "nho_mui", "nho_tai", "nut_mui", "phet_hong", "rac", "rit", "thoi_mui", "thoi_tai", "uong", "xat", "xoa", "xong", "xong_mui">],
+ "kieng": "<lời kiêng / cấm như in>", "y_ly": "<lời giải ý lý, nếu có>", "cong_dung": "<công dụng, nếu có>",
+ "gia_giam": [{"dieu_kien": "<điều kiện>", "them": ["<vị thêm>"], "bot": ["<vị bớt>"], "thang": ["<vị làm thang>"], "phuong_rieng": {"vi": ["<vị>"], "cach": "<cách>"}, "ghi": "<chữ sách khác>"}],
+ "bien_the": [{"ten": "<tên biến thể>", "vi": [{"ten": "<vị>", "luong": "<lượng>"}], "bao_che": "<...>", "cach_dung": "<...>"}]}
+- Phương có số in mà không có tên thì "ten": "" và "vo_danh": true. Phương in không có số thì "so_in": "" và "so" là số bạn đọc được theo thứ tự.
+- Phương TIẾP từ trang trước: {"so": N, "ten": "<tên>", "tiep": true, ...} chỉ ghi phần có trên trang này (vị tiếp theo, "bao_che_them", "cach_dung_them", "chi_dinh_them", gia_giam...).
+- Mục chỉ nói "xem bài số N" (không phải phương mới): {"benh": ..., "ten": ..., "chi_dinh": ..., "chi_tham_chieu": true, "tham_chieu": N}.
+- Khoá "khoa" ghi trên phương đầu tiên của một khoa mới nếu khoa đổi giữa trang.
+
+Phần II (dưỡng sinh, trang in 64-72): {"trang_in_doc_duoc": ..., "phan": "duong_sinh", "muc": "<tên phần>", "doan": [{"so": <số>, "tieu_de": "<...>", "tom_y": "<tóm ý>", "loai": "<loại>", "huyet": ["<huyệt>"], "nguon_trich": ["<nguồn>"], "dong_tac": "<động tác>"}]}

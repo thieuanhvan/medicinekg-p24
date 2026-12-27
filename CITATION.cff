@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article and the data deposit."
+title: "medicinekg-p24: code for 'A machine-transcribed knowledge graph of four Vietnamese medical books with entry and page citations'"
+authors:
+  - family-names: Thieu
+    given-names: Van
+    orcid: "https://orcid.org/0009-0003-9637-0195"
+    affiliation: "University of Information Technology, Vietnam National University, Ho Chi Minh City, Vietnam"
+license: MIT
+version: "1.0.0"
+date-released: "<RELEASE_DATE>"
+repository-code: "<GITHUB_URL>"
+identifiers:
+  - type: doi
+    value: "<OSF_DOI>"
+    description: "Data deposit (book layer, validation files) on OSF"

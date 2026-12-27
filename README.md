@@ -1,0 +1,53 @@
+# medicinekg-p24
+
+Code for the article *A machine-transcribed knowledge graph of four Vietnamese medical books with entry and page citations* (Van Thieu, 2027, submitted). The data (book layer, page coordinates, validation files) are deposited separately on OSF: <OSF_DOI>.
+
+This repository holds the deterministic part of the pipeline and the validation analyses. It does **not** hold any text or image of the books: page images, OCR text, the page records written by the transcribing model and the transcriptions written by the second model (model B) are copies of copyrighted pages and are not distributed.
+
+## Contents
+
+| Path | What it is |
+|---|---|
+| `load_graph.py`, `vocab_herbs.py`, `vocab_symptoms.py`, `hn_name_pairs.py`, `herb_dose.py`, `parse_dose.py`, `herb_vocab_lists.py`, `ndth_printed_page.py` | Deterministic loader from page records to graph tables (Section 4.2 of the article) |
+| `ndth_page_record.py`, `hn_page_record.py`, `hnty_page_record.py` | Page-record templates and validators for the three books with verbatim records (Section 4.1) |
+| `schema_names.py`, `schema_physical.py`, `docs/schema/` | Schema definition (SQL, JSON, Neo4j constraints, data dictionary) |
+| `check_schema.py`, `check_tables.py`, `check_pregnancy_prohibitions.py` | Table and schema checkers |
+| `export_tables.py`, `export_mm_bridge.py`, `package_dataset.py` | Export of the graph to tables and packaging of the book-layer release |
+| `p24_fix/` | Registered sampling and analysis scripts of the pilot (seed 20260930), the second sample (seed 20261006) and the recall entries |
+| `papers/p24_ov/` | Objective validation (C1 string matching, C2 re-transcription support, C3 recall), the prompts given to model B (`prompts/`), and 82 unit tests on synthetic cases |
+| `analyses/` | Fact-level pages for DTL (`fact_page_locator/`), toxicity stated in DTL entries (`toxicity_audit/`), slot-safety audit (`slot_safety/`) |
+
+## Paths
+
+All input locations are read from environment variables; the defaults are relative paths.
+
+| Variable | Meaning |
+|---|---|
+| `MKG_REPO` | root of the project working copy (default `.`) |
+| `P24_FROZEN` | materialised frozen release (tag `p24-freeze-20261203`) |
+| `P24_DIR`, `P24_OV`, `P24_FIX` | article folder, objective-validation folder, registered helpers (default `p24_fix/` here) |
+| `P24_LOCAL`, `P24_TC`, `P24_IMAGES` | local working folder, Tesseract output, page images (not distributed) |
+| `MKG_OUTPUTS` | folder of review outputs used by `analyses/` |
+
+## Running the tests
+
+```
+pip install -r requirements.txt
+python -m pytest -q papers/p24_ov/tests
+```
+
+The tests use synthetic cases only and need no data.
+
+## Re-running the analyses
+
+The loader needs the page records, and the validation needs the page images, the OCR text and model B's outputs; none of these can be distributed. The released tables on OSF are the output of `load_graph.py` and `package_dataset.py` at tag `p24-freeze-20261203`; the per-fact results of the validation (match class, support, error type) are released there as well, so every number in the article can be checked against them without the book text.
+
+Model B: Qwen/Qwen2.5-VL-72B-Instruct, revision 89c86200743eec961a297729e7990e8f2ddbc4c5, vLLM 0.34.0, greedy decoding, `max_new_tokens` 8192 (16384 for the fact lists of HN entries) (`papers/p24_ov/run_b.py`).
+
+## Licence
+
+Code: MIT (`LICENSE`). The data deposit has its own licences (CC BY-NC 4.0 for the book layer, CC BY 4.0 for documentation).
+
+## Citation
+
+See `CITATION.cff`.
